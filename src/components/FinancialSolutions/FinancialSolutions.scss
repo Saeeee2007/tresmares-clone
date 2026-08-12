@@ -1,0 +1,171 @@
+.financial-solutions {
+  width: 100%;
+  min-height: 115vh;
+
+  background: #ffffff;
+
+  display: flex;
+  justify-content: center;
+
+  overflow: hidden;
+
+  &__inner {
+    width: 100%;
+    max-width: 1500px;
+
+    padding: 135px 60px 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &__label {
+    font-family: Arial, Helvetica, sans-serif;
+
+    font-size: 18px;
+    font-weight: 400;
+
+    line-height: 1.2;
+
+    color: #a4a4a4;
+
+    margin-bottom: 58px;
+
+    text-align: center;
+  }
+
+  &__heading {
+    width: 100%;
+    max-width: 1250px;
+
+    margin: 0 auto;
+
+    text-align: center;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    font-size: clamp(48px, 4.25vw, 76px);
+
+    font-weight: 400;
+
+    line-height: 0.94;
+
+    letter-spacing: -0.055em;
+
+    color: #292929;
+  }
+}
+
+
+/* =========================
+   EACH LINE
+========================= */
+
+.financial-line {
+  display: block;
+
+  white-space: nowrap;
+}
+
+
+/* =========================
+   EACH LETTER
+========================= */
+
+.financial-letter {
+  display: inline-block;
+
+  opacity: 0;
+
+  transform: translateY(35px);
+
+  filter: blur(6px);
+
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* =========================
+   ACTIVE ANIMATION
+========================= */
+
+.financial-solutions.is-active
+.financial-letter {
+  opacity: 1;
+
+  transform: translateY(0);
+
+  filter: blur(0);
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 1000px) {
+
+  .financial-solutions {
+    min-height: 105vh;
+
+    &__inner {
+      padding: 120px 40px 0;
+    }
+
+    &__label {
+      font-size: 16px;
+      margin-bottom: 45px;
+    }
+
+    &__heading {
+      max-width: 900px;
+
+      font-size: clamp(42px, 5.5vw, 64px);
+
+      line-height: 0.96;
+    }
+  }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+  .financial-solutions {
+    min-height: 100vh;
+
+    &__inner {
+      padding: 100px 22px 0;
+    }
+
+    &__label {
+      font-size: 14px;
+      margin-bottom: 35px;
+    }
+
+    &__heading {
+      max-width: 100%;
+
+      font-size: clamp(35px, 9vw, 48px);
+
+      line-height: 0.98;
+
+      letter-spacing: -0.045em;
+    }
+  }
+
+  .financial-line {
+    white-space: normal;
+  }
+
+  .financial-letter {
+    transform: translateY(25px);
+  }
+}
