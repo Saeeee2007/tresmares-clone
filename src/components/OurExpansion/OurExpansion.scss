@@ -1,0 +1,208 @@
+// src/components/OurExpansion/OurExpansion.scss
+
+$expansion-red: #c8102e;
+$expansion-charcoal: #1a1a1a;
+$expansion-grey: #8a8a8a;
+$expansion-bg: #ffffff;
+
+.expansion {
+  position: relative;
+  background: $expansion-bg;
+
+  &__viewport {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  // ---------- headline zone: fixed at top, never touched by photos ----------
+  &__intro {
+    position: absolute;
+    top: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 5vw;
+    z-index: 4;
+  }
+
+  &__eyebrow {
+    display: block;
+    font-size: clamp(0.75rem, 1vw, 0.9rem);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: $expansion-grey;
+    margin-bottom: clamp(1rem, 2.5vh, 1.75rem);
+  }
+
+  &__headline {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: clamp(2.5rem, 5vw, 5.1rem);
+    line-height: 1.12;
+    font-weight: 500;
+    color: $expansion-charcoal;
+  }
+
+  &__headline-line {
+    display: block;
+  }
+
+  &__highlight {
+    color: $expansion-red;
+  }
+
+  // ---------- photo track zone: strictly lower half ----------
+  &__photo-viewport {
+    position: absolute;
+    bottom: 8%;
+    left: 0;
+    width: 100%;
+    height: 42%;
+    overflow: hidden;
+    z-index: 2;
+  }
+
+  &__photo-track {
+    display: flex;
+    align-items: center;
+    gap: clamp(2rem, 3.5vw, 4rem);
+    width: max-content;
+    height: 100%;
+    padding: 0 8vw;
+  }
+
+  &__photo {
+    flex: 0 0 auto;
+    width: clamp(150px, 13vw, 220px);
+    text-align: center;
+    transform: rotate(var(--rotate, 0deg));
+  }
+
+  &__photo-frame {
+    background: #fff;
+    padding: 8px 8px 10px;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+
+    img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      display: block;
+    }
+
+    &--empty {
+      // clean fallback when an image file is missing — no broken icon
+      aspect-ratio: 3 / 4;
+      background: linear-gradient(135deg, #eee, #e2e2e2);
+    }
+  }
+
+  &__photo-caption {
+    display: block;
+    margin-top: 0.6rem;
+    font-size: 0.8rem;
+    color: $expansion-grey;
+    font-weight: 400;
+  }
+
+  // ---------- international paragraph (own space, replaces headline) ----------
+  &__international {
+    position: absolute;
+    top: 24%;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 620px;
+    text-align: center;
+    font-size: clamp(1rem, 1.5vw, 1.3rem);
+    line-height: 1.6;
+    color: $expansion-charcoal;
+    padding: 0 5vw;
+    z-index: 3;
+  }
+
+  // ---------- europe map: invisible until its own stage ----------
+  &__map {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  &__map-img {
+    width: min(70vw, 900px);
+    max-height: 80vh;
+    object-fit: contain;
+    filter: grayscale(1);
+    // no default opacity here — GSAP sets it to 0 on mount and animates in
+  }
+
+  &__marker {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &__marker-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: $expansion-red;
+    display: block;
+  }
+
+  &__marker-pulse {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: $expansion-red;
+    opacity: 0.6;
+  }
+
+  &__marker-label {
+    margin-top: 0.4rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $expansion-charcoal;
+    white-space: nowrap;
+  }
+
+  // ---------- final team statement ----------
+  &__team {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 700px;
+    text-align: center;
+    font-size: clamp(1.1rem, 2vw, 1.7rem);
+    line-height: 1.5;
+    color: $expansion-charcoal;
+    padding: 0 5vw;
+    z-index: 3;
+  }
+
+  @media (max-width: 1024px) {
+    &__map-img { width: 85vw; }
+    &__photo { width: clamp(120px, 18vw, 170px); }
+  }
+
+  @media (max-width: 640px) {
+    &__headline { font-size: clamp(1.8rem, 8vw, 2.4rem); }
+    &__photo-viewport { height: 34%; }
+    &__photo { width: clamp(110px, 34vw, 150px); }
+    &__map-img { width: 95vw; }
+  }
+}

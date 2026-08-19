@@ -1,34 +1,84 @@
-* {
-  box-sizing: border-box;
-}
-
-html,
-body,
-#root {
-  margin: 0;
-  padding: 0;
+.hero-about-transition {
+  position: relative;
 
   width: 100%;
-  min-height: 100%;
 
-  font-family: Arial, Helvetica, sans-serif;
+  overflow: hidden;
+
+  background: #f4f4f1;
 }
 
-html {
-  scroll-behavior: smooth;
+
+/* =================================
+   SHARED MOUNTAIN BACKGROUNDS
+================================= */
+
+.transition-mountain {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+
+  height: 200vh;
+
+  pointer-events: none;
+
+  will-change: transform, opacity;
+
+  background-repeat: no-repeat;
+
+  background-size: cover;
+
+  background-position: center top;
 }
 
-body {
-  overflow-x: hidden;
+
+/* HERO IMAGE */
+
+.transition-mountain--hero {
+  z-index: 0;
+
+  height: 100vh;
+
+  background-image: url("/Images/Hero.png");
+
+  background-position: center center;
 }
 
-button,
-a {
-  font-family: inherit;
+
+/* ABOUT IMAGE */
+
+.transition-mountain--about {
+  z-index: 0;
+
+  top: 100vh;
+
+  height: 100vh;
+
+  background-image: url("/Images/mountain.png");
+
+  background-position: center center;
 }
 
-img {
-  display: block;
 
-  max-width: 100%;
+/* =================================
+   MAKE SECTIONS TRANSPARENT
+================================= */
+
+.hero {
+  position: relative;
+
+  z-index: 2;
+
+  background: transparent;
+}
+
+.about {
+  position: relative;
+
+  z-index: 2;
+
+  background: transparent;
 }

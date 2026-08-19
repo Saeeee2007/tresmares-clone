@@ -1,0 +1,23 @@
+.home {
+  position: relative;
+
+  width: 100%;
+
+  overflow: clip;
+
+  background: #fff;
+}
+
+
+.home .hero {
+  position: relative;
+
+  z-index: 1;
+}
+
+
+.home .about {
+  position: relative;
+
+  z-index: 2;
+}

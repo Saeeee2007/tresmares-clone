@@ -4,31 +4,28 @@ import About from "../components/About/About";
 import AboutStats from "../components/AboutStats/AboutStats";
 import FinancialSolutions from "../components/FinancialSolutions/FinancialSolutions";
 import StrategySection from "../components/StrategySection/StrategySection";
+import OurExpansion from "../components/OurExpansion/OurExpansion";
 
 const Home = () => {
   return (
-    <div className="home-page">
+    <main className="home">
 
       <Navbar />
 
-      <main>
-        {/* HERO */}
-        <Hero />
+      <Hero />
 
-        {/* ABOUT */}
-        <About />
+      <About />
 
-        {/* ABOUT STATISTICS */}
-        <AboutStats />
+      <AboutStats />
 
-        {/* FINANCIAL SOLUTIONS */}
-        <FinancialSolutions />
+      <FinancialSolutions />
 
-        {/* STRATEGIES */}
-        <StrategySection />
-      </main>
+      <StrategySection />
 
-    </div>
+      <OurExpansion />
+
+
+    </main>
   );
 };
 

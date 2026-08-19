@@ -4,114 +4,55 @@ const strategyData = [
     nav: "Private Equity",
     title: ["Private", "Equity"],
     image: "/Images/strategies/private-equity.webp",
-
-    description:
-      "We provide flexible financing solutions to private equity funds throughout the investment lifecycle, helping them unlock liquidity and maximize their investment opportunities.",
-
+    ornament: "private-equity",
+    description: "Minority stakes in SMEs, with the aim of becoming strategic capital to support professionalization and accelerate growth.",
     metrics: [
-      {
-        label: "AUM",
-        value: "€1.4bn",
-      },
-      {
-        label: "Ticket",
-        value: "€20-150m",
-      },
-      {
-        label: "EBITDA",
-        value: "€10-100m",
-      },
-      {
-        label: "Employees",
-        value: "100+",
-      },
+      { label: "AuMs", value: "€550m+" },
+      { label: "EBITDA", value: "€1m ⟷ €25m" },
+      { label: "Ticket", value: "€5m ⟷ €35m" },
+      { label: "Employees", value: "10" },
     ],
   },
-
   {
     id: "direct-lending",
     nav: "Direct Lending",
     title: ["Direct", "Lending"],
     image: "/Images/strategies/direct-lending.webp",
-
-    description:
-      "Flexible debt solutions designed to support businesses and sponsors across a wide range of situations and investment strategies.",
-
+    ornament: "direct-lending",
+    description: "Tailored financing that can combine amortizable tranches and bullet tranches to finance acquisitions, capex, M&A, dividends, and more.",
     metrics: [
-      {
-        label: "AUM",
-        value: "€1.2bn",
-      },
-      {
-        label: "Ticket",
-        value: "€20-150m",
-      },
-      {
-        label: "EBITDA",
-        value: "€10-100m",
-      },
-      {
-        label: "Countries",
-        value: "10+",
-      },
+      { label: "AuMs", value: "€2.3bn+" },
+      { label: "EBITDA", value: "€2m ⟷ €25m" },
+      { label: "Ticket", value: "€5m ⟷ €75m" },
+      { label: "Employees", value: "25" },
     ],
   },
-
   {
     id: "fund-of-funds",
     nav: "Fund of Funds",
     title: ["Fund of", "Funds"],
     image: "/Images/strategies/fundOfFunds.webp",
-
-    description:
-      "We provide tailored financing solutions to private equity funds, supporting their investment strategies and enhancing their access to capital.",
-
+    ornament: "fund-of-funds",
+    description: "Investment in leading Buyout or Growth funds, supporting proven strategies and managers with consistent top-quartile performance.",
     metrics: [
-      {
-        label: "AUM",
-        value: "€600m",
-      },
-      {
-        label: "Ticket",
-        value: "€20-100m",
-      },
-      {
-        label: "Transactions",
-        value: "20+",
-      },
-      {
-        label: "Countries",
-        value: "8+",
-      },
+      { label: "AuMs", value: "€600m" },
+      { label: "Target segment", value: "Retail" },
+      { label: "Strategy", value: "FoF PE & Secondaries" },
+      { label: "Employees", value: "+5" },
     ],
   },
-
   {
     id: "fund-financing",
     nav: "Fund Financing",
     title: ["Fund", "Financing"],
     image: "/Images/strategies/fund-financing.webp",
-
-    description:
-      "Financing solutions tailored to private equity funds throughout the investment lifecycle, providing liquidity and operational flexibility.",
-
+    ornament: "fund-financing",
+    description: "Tailored capital solutions for private equity sponsors and managers, enhancing fund liquidity and operational flexibility.",
     metrics: [
-      {
-        label: "Transactions",
-        value: "30+",
-      },
-      {
-        label: "Funds",
-        value: "90+",
-      },
-      {
-        label: "Countries",
-        value: "8",
-      },
-      {
-        label: "AUM",
-        value: "€600m",
-      },
+      { label: "AuMs", value: "€150m" },
+      { label: "Transactions", value: "+15" },
+      { label: "Ticket", value: "€5m ⟷ €50m" },
+      { label: "Employees", value: "2" },
     ],
   },
 ];

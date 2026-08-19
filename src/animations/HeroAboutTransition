@@ -1,0 +1,120 @@
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+
+export const initHeroAboutTransition = () => {
+  const hero = document.querySelector(".hero");
+
+  if (!hero) {
+    return () => {};
+  }
+
+  const heroImage = hero.querySelector(".hero-image");
+  const heroOverlay = hero.querySelector(".hero-overlay");
+  const heroContent = hero.querySelector(".hero-content");
+  const transition = hero.querySelector(".hero-transition");
+
+  if (
+    !heroImage ||
+    !heroOverlay ||
+    !heroContent ||
+    !transition
+  ) {
+    return () => {};
+  }
+
+  const context = gsap.context(() => {
+
+    const timeline = gsap.timeline({
+      scrollTrigger: {
+        trigger: hero,
+
+        start: "top top",
+
+        end: "bottom top",
+
+        scrub: 1.4,
+
+        invalidateOnRefresh: true,
+      },
+    });
+
+    /*
+      ----------------------------------------------------
+      MOUNTAIN MOVEMENT
+      ----------------------------------------------------
+    */
+
+    timeline.to(
+      heroImage,
+      {
+        yPercent: -14,
+
+        scale: 1.16,
+
+        ease: "none",
+      },
+      0
+    );
+
+    /*
+      ----------------------------------------------------
+      DARKNESS FADES
+      ----------------------------------------------------
+    */
+
+    timeline.to(
+      heroOverlay,
+      {
+        opacity: 0,
+
+        ease: "none",
+      },
+      0
+    );
+
+    /*
+      ----------------------------------------------------
+      HERO CONTENT FLOATS AWAY
+      ----------------------------------------------------
+    */
+
+    timeline.to(
+      heroContent,
+      {
+        yPercent: -20,
+
+        opacity: 0,
+
+        ease: "none",
+      },
+      0
+    );
+
+    /*
+      ----------------------------------------------------
+      WHITE CURVE SWEEPS INTO VIEW
+      ----------------------------------------------------
+    */
+
+    timeline.to(
+      transition,
+      {
+        yPercent: -105,
+
+        scaleX: 1,
+
+        ease: "none",
+      },
+      0
+    );
+
+  }, hero);
+
+  ScrollTrigger.refresh();
+
+  return () => {
+    context.revert();
+  };
+};
