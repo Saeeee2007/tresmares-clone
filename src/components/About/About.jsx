@@ -1,15 +1,39 @@
+import { useEffect, useRef, useState } from "react";
 import "./About.scss";
 
 const About = () => {
-  return (
-    <section className="about">
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef(null);
 
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsVisible(entry.isIntersecting);
+      },
+      { threshold: 0.2 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => {
+      if (sectionRef.current) {
+        observer.unobserve(sectionRef.current);
+      }
+    };
+  }, []);
+
+  return (
+    <section
+      ref={sectionRef}
+      className={`about ${isVisible ? "in-view" : ""}`}
+    >
       <div className="about-inner">
 
         {/* LEFT */}
 
         <div className="about-heading">
-
           <span className="about-number">
             01
           </span>
@@ -19,9 +43,7 @@ const About = () => {
             <br />
             Tresmares
           </h2>
-
         </div>
-
 
         {/* RIGHT */}
 
@@ -64,7 +86,6 @@ const About = () => {
         </div>
 
       </div>
-
     </section>
   );
 };

@@ -9,15 +9,53 @@
 }
 
 
+/* =========================================
+   SECTION STACKING
+========================================= */
+
 .home .hero {
   position: relative;
 
   z-index: 1;
 }
 
-
 .home .about {
   position: relative;
 
   z-index: 2;
+}
+
+.home .about-stats {
+  position: relative;
+
+  z-index: 3;
+}
+
+.home .financial-solutions {
+  position: relative;
+
+  z-index: 4;
+}
+
+.home .strategy-section {
+  position: relative;
+
+  z-index: 5;
+}
+
+.home .our-expansion {
+  position: relative;
+
+  z-index: 6;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 700px) {
+  .home {
+    overflow-x: hidden;
+  }
 }

@@ -21,11 +21,6 @@
   font-family: Arial, Helvetica, sans-serif;
 }
 
-
-/* =========================
-   LOGO
-========================= */
-
 .navbar-logo {
   color: #ffffff;
 
@@ -44,10 +39,6 @@
   opacity: 0.7;
 }
 
-
-/* =========================
-   NAV LINKS
-========================= */
 
 .navbar-links {
   display: flex;
@@ -83,10 +74,6 @@
   opacity: 0.65;
 }
 
-
-/* =========================
-   CONTACT BUTTON
-========================= */
 
 .navbar-button {
   width: 158px;
@@ -138,9 +125,7 @@
 }
 
 
-/* =========================
-   TABLET
-========================= */
+
 
 @media (max-width: 1100px) {
 
@@ -170,10 +155,6 @@
 }
 
 
-/* =========================
-   MOBILE
-========================= */
-
 @media (max-width: 800px) {
 
   .navbar {
@@ -196,5 +177,12 @@
     height: 52px;
 
     font-size: 14px;
+  }
+}
+.navbar {
+  color: #000000;
+
+  a {
+    color: #000000;
   }
 }

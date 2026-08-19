@@ -6,7 +6,6 @@
   overflow: hidden;
 
   background: #111;
-
   color: #fff;
 }
 
@@ -33,13 +32,14 @@
   height: 110%;
 
   object-fit: cover;
-
   object-position: center center;
 
   transform: scale(1.05);
 
-  animation: heroImageIn 1.8s
-    cubic-bezier(0.16, 1, 0.3, 1)
+  animation:
+    heroImageIn
+    10s
+    ease-out
     forwards;
 }
 
@@ -78,13 +78,14 @@
 
   z-index: 2;
 
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgba(255, 255, 255, 0.04) 25%,
-    rgba(255, 255, 255, 0.30) 55%,
-    #f4f4f1 100%
-  );
+  background:
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(255, 255, 255, 0.04) 25%,
+      rgba(255, 255, 255, 0.30) 55%,
+      #f4f4f1 100%
+    );
 
   pointer-events: none;
 }
@@ -132,7 +133,8 @@
   transform: translateY(20px);
 
   animation:
-    heroFadeUp 0.9s
+    heroFadeUp
+    0.9s
     0.2s
     cubic-bezier(0.16, 1, 0.3, 1)
     forwards;
@@ -167,11 +169,12 @@
 
   flex-direction: column;
 
-  font-size: clamp(
-    110px,
-    14vw,
-    220px
-  );
+  font-size:
+    clamp(
+      110px,
+      14vw,
+      220px
+    );
 
   line-height: 0.78;
 
@@ -273,11 +276,11 @@
 
   height: 58px;
 
-  border-radius: 50%;
-
   border:
     1px solid
     rgba(255, 255, 255, 0.55);
+
+  border-radius: 50%;
 
   display: flex;
 
@@ -297,13 +300,14 @@
   line-height: 1;
 }
 
-.hero-scroll:hover
-.hero-scroll-circle {
+.hero-scroll:hover .hero-scroll-circle {
   transform: translateY(7px);
 
   background: #ed1015;
 
   border-color: #ed1015;
+
+  color: #fff;
 }
 
 
@@ -312,7 +316,6 @@
 ========================================= */
 
 @keyframes heroImageIn {
-
   from {
     transform: scale(1.12);
   }
@@ -320,12 +323,9 @@
   to {
     transform: scale(1.05);
   }
-
 }
 
-
 @keyframes heroFadeUp {
-
   from {
     opacity: 0;
 
@@ -339,12 +339,9 @@
     transform:
       translateY(0);
   }
-
 }
 
-
 @keyframes heroTitleReveal {
-
   from {
     opacity: 0;
 
@@ -358,7 +355,6 @@
     transform:
       translateY(0);
   }
-
 }
 
 
@@ -367,7 +363,6 @@
 ========================================= */
 
 @media (max-width: 1000px) {
-
   .hero-main {
     grid-template-columns:
       1fr
@@ -377,17 +372,17 @@
   }
 
   .hero-title {
-    font-size: clamp(
-      90px,
-      14vw,
-      150px
-    );
+    font-size:
+      clamp(
+        90px,
+        14vw,
+        150px
+      );
   }
 
   .hero-copy p {
     font-size: 20px;
   }
-
 }
 
 
@@ -396,7 +391,6 @@
 ========================================= */
 
 @media (max-width: 700px) {
-
   .hero {
     min-height: 680px;
   }
@@ -442,5 +436,4 @@
   .hero-scroll {
     margin-top: 35px;
   }
-
 }

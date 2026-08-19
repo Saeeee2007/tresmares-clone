@@ -1,24 +1,30 @@
 .about {
   position: relative;
-
   width: 100%;
-
   min-height: 720px;
 
   background: #f4f4f1;
-
   color: #111;
 
   z-index: 5;
-
   overflow: hidden;
+
+  // Optional reveal animation from Kavya's branch
+  opacity: 0;
+  transform: translateY(30px);
+
+  transition:
+    opacity 1s ease,
+    transform 1s ease;
 }
 
+.about.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
 
 .about-inner {
-
   width: 100%;
-
   max-width: 1500px;
 
   margin: 0 auto;
@@ -53,7 +59,6 @@
 }
 
 .about-number {
-
   display: block;
 
   margin-bottom: 60px;
@@ -66,7 +71,6 @@
 }
 
 .about-heading h2 {
-
   margin: 0;
 
   font-size:
@@ -89,15 +93,12 @@
 ========================================= */
 
 .about-content {
-
   max-width: 620px;
 
   padding-top: 75px;
 }
 
-
 .about-lead {
-
   margin: 0 0 65px;
 
   font-size:
@@ -114,9 +115,7 @@
   font-weight: 400;
 }
 
-
 .about-text {
-
   max-width: 520px;
 
   margin: 0 0 25px;
@@ -134,7 +133,6 @@
 ========================================= */
 
 .about-link {
-
   margin-top: 55px;
 
   display: inline-flex;
@@ -142,6 +140,8 @@
   align-items: center;
 
   gap: 30px;
+
+  line-height: 1.15;
 
   color: #111;
 
@@ -164,9 +164,7 @@
     border-color 0.35s ease;
 }
 
-
 .about-arrow {
-
   font-size: 18px;
 
   line-height: 1;
@@ -175,18 +173,13 @@
     transform 0.35s ease;
 }
 
-
 .about-link:hover {
-
   gap: 42px;
 
   border-color: #111;
 }
 
-
-.about-link:hover
-.about-arrow {
-
+.about-link:hover .about-arrow {
   transform:
     translate(4px, -4px);
 }
@@ -199,7 +192,6 @@
 @media (max-width: 1000px) {
 
   .about-inner {
-
     grid-template-columns:
       1fr 1fr;
 
@@ -208,7 +200,6 @@
   }
 
   .about-heading h2 {
-
     font-size:
       clamp(
         70px,
@@ -220,10 +211,8 @@
   }
 
   .about-content {
-
     padding-top: 60px;
   }
-
 }
 
 
@@ -234,12 +223,10 @@
 @media (max-width: 700px) {
 
   .about {
-
     min-height: auto;
   }
 
   .about-inner {
-
     min-height: auto;
 
     padding:
@@ -251,12 +238,10 @@
   }
 
   .about-number {
-
     margin-bottom: 35px;
   }
 
   .about-heading h2 {
-
     font-size:
       clamp(
         65px,
@@ -268,22 +253,18 @@
   }
 
   .about-content {
-
     padding-top: 70px;
 
     max-width: none;
   }
 
   .about-lead {
-
     font-size: 30px;
 
     margin-bottom: 45px;
   }
 
   .about-text {
-
     font-size: 17px;
   }
-
 }
