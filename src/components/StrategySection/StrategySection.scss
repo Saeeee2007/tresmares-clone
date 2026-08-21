@@ -1,6 +1,4 @@
-/* =========================================================
-   TRESMARES — STRATEGY SECTION
-   ========================================================= */
+
 
 .strategy-section {
   position: relative;
@@ -23,10 +21,6 @@
   overflow: hidden;
 }
 
-
-/* =========================================================
-   PANELS
-   ========================================================= */
 
 .strategy-panels {
   position: absolute;
@@ -60,10 +54,6 @@
   visibility: visible;
 }
 
-
-/* =========================================================
-   LEFT NAVIGATION
-   ========================================================= */
 
 .strategy-navigation {
   position: absolute;
@@ -180,23 +170,15 @@
 }
 
 
-/* =========================================================
-   IMAGE
-   ========================================================= */
-
 .strategy-visual {
   position: absolute;
 
-  left: 50%;
-  top: 50%;
+  inset: 0;
 
-  z-index: 4;
+  z-index: 1;
 
-  width: min(47vw, 730px);
-  height: min(75vh, 750px);
-
-  transform:
-    translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
 
   display: flex;
   align-items: center;
@@ -204,7 +186,7 @@
 
   pointer-events: none;
 
-  overflow: visible;
+  overflow: hidden;
 }
 
 .strategy-image {
@@ -216,7 +198,7 @@
   width: 100%;
   height: 100%;
 
-  object-fit: contain;
+  object-fit: cover;
 
   object-position: center;
 
@@ -237,11 +219,6 @@
     transform,
     opacity;
 }
-
-
-/* =========================================================
-   RED ORGANIC ANIMATION
-   ========================================================= */
 
 .strategy-red-layer {
   position: absolute;
@@ -276,8 +253,6 @@
 }
 
 
-/* Main oval */
-
 .strategy-red-orbit {
   fill: none;
 
@@ -294,9 +269,6 @@
 
   will-change: transform;
 }
-
-
-/* Inner oval */
 
 .strategy-red-orbit-inner {
   fill: none;
@@ -315,8 +287,6 @@
   will-change: transform;
 }
 
-
-/* Organic curved paths */
 
 .strategy-red-curve {
   fill: none;
@@ -343,8 +313,6 @@
   opacity: 0.55;
 }
 
-
-/* Red dots */
 
 .strategy-red-dot {
   fill: #e52d2d;
@@ -375,9 +343,40 @@
 }
 
 
-/* =========================================================
-   TITLE
-   ========================================================= */
+.strategy-panel:first-child .strategy-red-layer {
+  z-index: 5;
+  overflow: hidden;
+  width: min(47vw, 730px);
+  height: min(75vh, 750px);
+}
+
+.strategy-rectangles-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.strategy-rect {
+  position: absolute;
+  background: #e52d2d;
+}
+
+.strategy-rect-top {
+  top: 18%;
+  left: 12%;
+  width: 38%;
+  height: 14%;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 9% 100%, 0 78%);
+}
+
+.strategy-rect-bottom {
+  top: 34%;
+  left: 12%;
+  width: 38%;
+  height: 14%;
+  clip-path: polygon(9% 0, 100% 22%, 100% 100%, 0 100%, 0 0);
+}
+
 
 .strategy-title {
   position: absolute;
@@ -425,11 +424,6 @@
   white-space: nowrap;
 }
 
-
-/* =========================================================
-   RIGHT INFORMATION
-   ========================================================= */
-
 .strategy-information {
   position: absolute;
 
@@ -471,11 +465,6 @@
     transform,
     opacity;
 }
-
-
-/* =========================================================
-   METRICS
-   ========================================================= */
 
 .strategy-metrics {
   display: grid;
@@ -529,11 +518,6 @@
 
   letter-spacing: -0.045em;
 }
-
-
-/* =========================================================
-   OPEN BUTTON
-   ========================================================= */
 
 .strategy-open {
   position: absolute;
@@ -611,11 +595,6 @@
     );
 }
 
-
-/* =========================================================
-   COUNTER
-   ========================================================= */
-
 .strategy-counter {
   position: absolute;
 
@@ -655,11 +634,6 @@
   background: #c4c4c1;
 }
 
-
-/* =========================================================
-   IMAGE / TITLE MICRO INTERACTION
-   ========================================================= */
-
 .strategy-panel:hover
   .strategy-image {
   transform:
@@ -673,10 +647,6 @@
 }
 
 
-/* =========================================================
-   LARGE DESKTOP
-   ========================================================= */
-
 @media (min-width: 1400px) {
 
   .strategy-navigation {
@@ -687,14 +657,14 @@
     right: 75px;
   }
 
-  .strategy-visual {
-    width: 650px;
-    height: 760px;
-  }
-
   .strategy-red-layer {
     width: 760px;
     height: 800px;
+  }
+
+  .strategy-panel:first-child .strategy-red-layer {
+    width: 650px;
+    height: 760px;
   }
 
   .strategy-title {
@@ -702,10 +672,6 @@
   }
 }
 
-
-/* =========================================================
-   LAPTOP
-   ========================================================= */
 
 @media (max-width: 1200px) {
 
@@ -719,14 +685,14 @@
     font-size: 14px;
   }
 
-  .strategy-visual {
-    width: 48vw;
-    height: 68vh;
-  }
-
   .strategy-red-layer {
     width: 56vw;
     height: 75vh;
+  }
+
+  .strategy-panel:first-child .strategy-red-layer {
+    width: 48vw;
+    height: 68vh;
   }
 
   .strategy-title {
@@ -754,11 +720,6 @@
   }
 }
 
-
-/* =========================================================
-   TABLET
-   ========================================================= */
-
 @media (max-width: 900px) {
 
   .strategy-navigation {
@@ -779,18 +740,18 @@
     font-size: 12px;
   }
 
-  .strategy-visual {
-    left: 52%;
-
-    width: 48vw;
-    height: 58vh;
-  }
-
   .strategy-red-layer {
     left: 52%;
 
     width: 58vw;
     height: 65vh;
+  }
+
+  .strategy-panel:first-child .strategy-red-layer {
+    left: 52%;
+
+    width: 48vw;
+    height: 58vh;
   }
 
   .strategy-title {
@@ -831,10 +792,6 @@
   }
 }
 
-
-/* =========================================================
-   MOBILE
-   ========================================================= */
 
 @media (max-width: 700px) {
 
@@ -883,20 +840,20 @@
     font-size: 9px;
   }
 
-  .strategy-visual {
-    left: 50%;
-    top: 46%;
-
-    width: 82vw;
-    height: 48vh;
-  }
-
   .strategy-red-layer {
     left: 50%;
     top: 46%;
 
     width: 90vw;
     height: 56vh;
+  }
+
+  .strategy-panel:first-child .strategy-red-layer {
+    left: 50%;
+    top: 46%;
+
+    width: 82vw;
+    height: 48vh;
   }
 
   .strategy-title {
@@ -980,22 +937,140 @@
 }
 
 
-/* =========================================================
-   REDUCED MOTION
-   ========================================================= */
+.strategy-dl-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
 
-@media (prefers-reduced-motion: reduce) {
+.strategy-dl-shape {
+  position: absolute;
+  width: 35%;
+  height: 36%;
+  opacity: 0;
+}
 
-  .strategy-panel,
-  .strategy-image,
-  .strategy-title,
-  .strategy-red-orbit,
-  .strategy-red-orbit-inner,
-  .strategy-red-curve,
-  .strategy-red-dot,
-  .strategy-red-small-dot {
-    animation: none !important;
+.strategy-dl-shape svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
 
-    transition: none !important;
-  }
+.strategy-travel-dot {
+  position: absolute;
+  z-index: 60;
+  border-radius: 50%;
+  background: #e41613;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.strategy-fof-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+// .strategy-fof-circle {
+//   position: absolute !important;
+//   left: 50% !important;
+//   top: 12% !important;
+//   width: 140px !important;  /* Bumped up higher so you can clearly see the change */
+//   height: 140px !important; /* Kept matching to preserve the circle */
+//   transform: translate(-50%, -50%) !important;
+//   border-radius: 50% !important;
+//   background: #e41613 !important;
+//   opacity: 0;
+//   pointer-events: none;
+//   z-index: 6;
+// }
+.strategy-fof-circle {
+  position: absolute !important;
+  left: 50%;
+  top: 12% ;
+  width: 140px !important;
+  height: 140px !important;
+  transform: translate(-50%, -50%) !important;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.strategy-fof-circle-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.strategy-fof-half path {
+  fill: #e41613;
+}
+
+.strategy-fof-dot {
+  position: absolute;
+  left: 45%;
+  top: 18%;
+  width: min(90px, 14vw);
+  height: min(90px, 14vw);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #e41613;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+
+.strategy-dl-1 {
+  top: 15%;
+  left: 16%;
+  transform: none;
+}
+
+
+.strategy-dl-2 {
+  top: 15%;
+  left: 46%;
+  transform: rotate(180deg);
+}
+
+
+.strategy-dl-3 {
+  top: 50%;
+  left: 16%;
+  transform: none;
+}
+
+.strategy-dl-4 {
+  top: 50%;
+  left: 46%;
+  transform: rotate(180deg);
+}
+.strategy-ff-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.strategy-ff-circle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 140px;
+  height: 140px;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+}
+
+.strategy-ff-circle-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.strategy-ff-circle-svg circle {
+  fill: #e41613;
 }

@@ -10,6 +10,15 @@ import "./StrategySection.scss";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const DLPath = () => (
+  <svg viewBox="-145 -145 290 290">
+    <path
+      d="M 0 -145 C 0 -145 145 -145 145 -145 C 145 -145 145 0 145 0 C 145 0 0 145 0 145 C 0 145 -145 145 -145 145 C -145 145 -145 0 -145 0 Z"
+      fill="#e41613"
+    />
+  </svg>
+);
+
 const StrategySection = () => {
   const sectionRef = useRef(null);
   const navigate = useNavigate();
@@ -30,17 +39,7 @@ const StrategySection = () => {
 
       if (!panels.length) return;
 
-      /*
-      =====================================================
-      INITIAL STATE
-      =====================================================
-      */
-
       gsap.set(panels, {
-        autoAlpha: 0,
-      });
-
-      gsap.set(panels[0], {
         autoAlpha: 1,
       });
 
@@ -64,22 +63,29 @@ const StrategySection = () => {
         const redLayer = panel.querySelector(
           ".strategy-red-layer"
         );
+        const ffCircle =
+  panel.querySelector(
+    ".strategy-ff-circle"
+  );
 
-        const redOrbit = panel.querySelector(
-          ".strategy-red-orbit"
-        );
-
-        const redOrbitInner = panel.querySelector(
-          ".strategy-red-orbit-inner"
-        );
-
-        const redDot = panel.querySelector(
-          ".strategy-red-dot"
-        );
+if (ffCircle) {
+  gsap.set(ffCircle, {
+    opacity: 0,
+    scale: 0.8,
+    top: "0%",
+  });
+}
 
         gsap.set(image, {
-          scale: index === 0 ? 1 : 1.12,
-          opacity: index === 0 ? 1 : 0,
+          scale: 1,
+          opacity: 1,
+        });
+
+        gsap.set(panel, {
+          clipPath:
+            index === 0
+              ? "inset(0% 0% 0% 0%)"
+              : "inset(100% 0% 0% 0%)",
         });
 
         gsap.set(title, {
@@ -99,101 +105,8 @@ const StrategySection = () => {
 
         gsap.set(redLayer, {
           opacity: index === 0 ? 1 : 0,
-          scale: index === 0 ? 1 : 0.8,
         });
-
-        /*
-        Organic red animation
-        */
-
-        if (redOrbit) {
-          gsap.set(redOrbit, {
-            transformOrigin: "50% 50%",
-          });
-        }
-
-        if (redOrbitInner) {
-          gsap.set(redOrbitInner, {
-            transformOrigin: "50% 50%",
-          });
-        }
-
-        if (redDot) {
-          gsap.set(redDot, {
-            transformOrigin: "50% 50%",
-          });
-        }
       });
-
-      /*
-      =====================================================
-      CONTINUOUS RED MOTION
-      =====================================================
-      */
-
-      panels.forEach((panel) => {
-        const orbit = panel.querySelector(
-          ".strategy-red-orbit"
-        );
-
-        const innerOrbit = panel.querySelector(
-          ".strategy-red-orbit-inner"
-        );
-
-        const dot = panel.querySelector(
-          ".strategy-red-dot"
-        );
-
-        const smallDot = panel.querySelector(
-          ".strategy-red-small-dot"
-        );
-
-        if (orbit) {
-          gsap.to(orbit, {
-            rotation: 360,
-            duration: 18,
-            repeat: -1,
-            ease: "none",
-          });
-        }
-
-        if (innerOrbit) {
-          gsap.to(innerOrbit, {
-            rotation: -360,
-            duration: 13,
-            repeat: -1,
-            ease: "none",
-          });
-        }
-
-        if (dot) {
-          gsap.to(dot, {
-            scale: 1.45,
-            opacity: 0.45,
-            duration: 1.5,
-            repeat: -1,
-            yoyo: true,
-            ease: "sine.inOut",
-          });
-        }
-
-        if (smallDot) {
-          gsap.to(smallDot, {
-            scale: 0.55,
-            opacity: 0.25,
-            duration: 1.2,
-            repeat: -1,
-            yoyo: true,
-            ease: "sine.inOut",
-          });
-        }
-      });
-
-      /*
-      =====================================================
-      ACTIVE STATE
-      =====================================================
-      */
 
       const updateActiveState = (index) => {
         navItems.forEach(
@@ -218,12 +131,6 @@ const StrategySection = () => {
 
       updateActiveState(0);
 
-      /*
-      =====================================================
-      MASTER SCROLL TIMELINE
-      =====================================================
-      */
-
       const timeline = gsap.timeline({
         defaults: {
           ease: "power3.inOut",
@@ -234,7 +141,8 @@ const StrategySection = () => {
 
           start: "top top",
 
-          end: `+=${panels.length * 100}vh`,
+          end: () =>
+            `+=${timeline.duration() * 100}vh`,
 
           pin: true,
 
@@ -243,6 +151,8 @@ const StrategySection = () => {
           anticipatePin: 1,
 
           invalidateOnRefresh: true,
+
+          markers: true,
 
           onUpdate: (self) => {
             const progress = self.progress;
@@ -258,12 +168,6 @@ const StrategySection = () => {
           },
         },
       });
-
-      /*
-      =====================================================
-      FIRST PANEL INTRO
-      =====================================================
-      */
 
       const firstPanel = panels[0];
 
@@ -292,14 +196,20 @@ const StrategySection = () => {
           ".strategy-red-layer"
         );
 
+      const rectTop = firstPanel.querySelector(".strategy-rect-top");
+      const rectBottom = firstPanel.querySelector(".strategy-rect-bottom");
+      const rectExtraA = firstPanel.querySelector(".strategy-rect-extra-a");
+      const rectExtraB = firstPanel.querySelector(".strategy-rect-extra-b");
+
       gsap.set(firstImage, {
         scale: 1.08,
         opacity: 0,
       });
 
       gsap.set(firstTitle, {
-        y: 45,
+        y: 0,
         opacity: 0,
+        fontWeight: 400,
       });
 
       gsap.set(firstDescription, {
@@ -313,9 +223,90 @@ const StrategySection = () => {
       });
 
       gsap.set(firstRedLayer, {
-        scale: 0.82,
-        opacity: 0,
+        opacity: 1,
       });
+
+      /*
+      Rectangles setup
+      */
+
+      gsap.set(rectTop, {
+        opacity: 0,
+        y: 15,
+        left: "15%",
+        top: "18%",
+        width: "35%",
+        height: "14%",
+        clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 100% 100%, 0% 100%)",
+      });
+
+      gsap.set(rectBottom, {
+        opacity: 0,
+        y: -15,
+        left: "15%",
+        top: "34%",
+        width: "35%",
+        height: "14%",
+        clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 100% 100%, 0% 100%)",
+      });
+
+      gsap.set([rectExtraA, rectExtraB], {
+        opacity: 0,
+        left: "12%",
+        top: "48%",
+        width: "76%",
+        height: "18%",
+      });
+
+      /* Direct Lending (Panel 1) shapes initial state */
+      const directLendingPanel = panels[1];
+      if (directLendingPanel) {
+        const dlShapes = directLendingPanel.querySelectorAll(".strategy-dl-shape");
+        gsap.set(dlShapes, {
+          opacity: 0,
+          scale: 0.9,
+          y: 25,
+        });
+      }
+
+      const dotDiameter = "clamp(56px, 9vw, 90px)";
+
+      const travelDotEl = section.querySelector(
+        ".strategy-travel-dot"
+      );
+
+      if (travelDotEl) {
+        gsap.set(travelDotEl, {
+          opacity: 0,
+          left: "45%",
+          top: "85%",
+          width: dotDiameter,
+          height: dotDiameter,
+          scale: 0.8,
+        });
+      }
+
+      const fofCircleEl = panels[2]?.querySelector(
+        ".strategy-fof-circle"
+      );
+
+      if (fofCircleEl) {
+        gsap.set(fofCircleEl, {
+          opacity: 0,
+          left: "50%",
+          top: "12%",
+          width: dotDiameter,
+          height: dotDiameter,
+        });
+      }
+
+      const fofHalfTopEl = panels[2]?.querySelector(
+        ".strategy-fof-half-top"
+      );
+
+      if (fofHalfTopEl) {
+        gsap.set(fofHalfTopEl, { y: 0 });
+      }
 
       timeline
         .to(
@@ -329,23 +320,61 @@ const StrategySection = () => {
         )
 
         .to(
-          firstRedLayer,
+          rectTop,
           {
-            scale: 1,
             opacity: 1,
-            duration: 0.9,
+            y: 0,
+            duration: 0.4,
+            ease: "power2.out",
           },
-          0
+          0.02
+        )
+        .to(
+          rectBottom,
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.4,
+            ease: "power2.out",
+          },
+          0.1
         )
 
         .to(
+          rectTop,
+          {
+            left: "8%",
+            top: "20%",
+            width: "85%",
+            height: "22%",
+            clipPath: "polygon(0% 0%, 75% 0%, 100% 35%, 100% 100%, 0% 100%)",
+            duration: 0.68,
+            ease: "power3.inOut",
+          },
+          0.16
+        )
+        .to(
+          rectBottom,
+          {
+            left: "8%",
+            top: "47%",
+            width: "85%",
+            height: "22%",
+            clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 25% 100%, 0% 65%)",
+            duration: 0.68,
+            ease: "power3.inOut",
+          },
+          0.22
+        )
+        .to(
           firstTitle,
           {
-            y: 0,
             opacity: 1,
-            duration: 0.7,
+            fontWeight: 450,
+            duration: 0.68,
+            ease: "power3.inOut",
           },
-          0.12
+          0.16
         )
 
         .to(
@@ -353,27 +382,187 @@ const StrategySection = () => {
           {
             y: 0,
             opacity: 1,
-            duration: 0.55,
+            duration: 0.5,
           },
-          0.25
+          0.48
         )
-
         .to(
           firstMetrics,
           {
             y: 0,
             opacity: 1,
-            stagger: 0.06,
-            duration: 0.45,
+            stagger: 0.05,
+            duration: 0.4,
           },
-          0.32
+          0.56
+        )
+
+        .to(
+          rectTop,
+          {
+            clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 100% 100%, 0% 100%)",
+            duration: 0.35,
+            ease: "power2.inOut",
+          },
+          0.68
+        )
+        .to(
+          rectBottom,
+          {
+            clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 100% 100%, 0% 100%)",
+            duration: 0.35,
+            ease: "power2.inOut",
+          },
+          0.68
+        )
+        .to(
+          firstTitle,
+          {
+            opacity: 0.35,
+            duration: 0.35,
+            ease: "power2.inOut",
+          },
+          0.68
+        )
+
+        .to(
+          rectTop,
+          {
+            top: "48%",
+            left: "12%",
+            width: "76%",
+            height: "18%",
+            duration: 0.45,
+            ease: "power2.inOut",
+          },
+          1.05
+        )
+        .to(
+          rectBottom,
+          {
+            top: "48%",
+            left: "12%",
+            width: "76%",
+            height: "18%",
+            duration: 0.45,
+            ease: "power2.inOut",
+          },
+          1.05
+        )
+
+        .set(
+          [rectExtraA, rectExtraB],
+          { opacity: 1 },
+          1.5
+        )
+
+        .to(
+          rectTop,
+          {
+            top: "63%",
+            left: "42%",
+            width: "7.5%",
+            height: "7.5%",
+            duration: 0.5,
+            ease: "power3.inOut",
+          },
+          1.55
+        )
+        .to(
+          rectBottom,
+          {
+            top: "63%",
+            left: "50.5%",
+            width: "7.5%",
+            height: "7.5%",
+            duration: 0.5,
+            ease: "power3.inOut",
+          },
+          1.55
+        )
+        .to(
+          rectExtraA,
+          {
+            top: "71%",
+            left: "42%",
+            width: "7.5%",
+            height: "7.5%",
+            duration: 0.5,
+            ease: "power3.inOut",
+          },
+          1.55
+        )
+        .to(
+          rectExtraB,
+          {
+            top: "71%",
+            left: "50.5%",
+            width: "7.5%",
+            height: "7.5%",
+            duration: 0.5,
+            ease: "power3.inOut",
+          },
+          1.55
+        )
+
+        .to(
+          firstTitle,
+          {
+            opacity: 0.08,
+            duration: 0.5,
+            ease: "power2.inOut",
+          },
+          2.05
+        )
+        .to(
+          rectTop,
+          {
+            top: "54%",
+            left: "33.5%",
+            width: "14%",
+            height: "14%",
+            duration: 0.5,
+            ease: "power3.inOut",
+          },
+          2.05
+        )
+        .to(
+          rectBottom,
+          {
+            top: "54%",
+            left: "52.5%",
+            width: "14%",
+            height: "14%",
+            duration: 0.5,
+            ease: "power3.inOut",
+          },
+          2.05
+        )
+        .to(
+          rectExtraA,
+          {
+            top: "73%",
+            left: "33.5%",
+            width: "14%",
+            height: "14%",
+            duration: 0.5,
+            ease: "power3.inOut",
+          },
+          2.05
+        )
+        .to(
+          rectExtraB,
+          {
+            top: "73%",
+            left: "52.5%",
+            width: "14%",
+            height: "14%",
+            duration: 0.5,
+            ease: "power3.inOut",
+          },
+          2.05
         );
 
-      /*
-      =====================================================
-      STRATEGY TRANSITIONS
-      =====================================================
-      */
 
       panels.forEach(
         (panel, index) => {
@@ -431,18 +620,13 @@ const StrategySection = () => {
             panel.querySelector(
               ".strategy-red-layer"
             );
-
-          /*
-          Incoming initial state
-          */
-
-          gsap.set(panel, {
-            autoAlpha: 0,
-          });
-
+            const ffCircle =
+  panel.querySelector(
+    ".strategy-ff-circle"
+  );
           gsap.set(image, {
-            scale: 1.12,
-            opacity: 0,
+            scale: 1,
+            opacity: 1,
           });
 
           gsap.set(title, {
@@ -465,24 +649,362 @@ const StrategySection = () => {
             opacity: 0,
           });
 
-          /*
-          Transition label
-          */
 
-          const position =
-            index;
+          const baseGap = 1.9;
+const dlExtraGap = 1.7;
+const fofExtraGap = 9.0;
 
-          /*
-          OUTGOING
-          */
+const position =
+  index <= 1
+    ? 3 + (index - 1) * baseGap
+    : 3 +
+      baseGap +
+      dlExtraGap +
+      (index - 2) * baseGap +
+      (index >= 3 ? fofExtraGap : 0);
+
+          const isDirectLendingExit =
+            index - 1 === 1;
+
+          if (isDirectLendingExit) {
+            const previousDlShapes =
+              previous.querySelectorAll(
+                ".strategy-dl-shape"
+              );
+
+            if (previousDlShapes.length) {
+              const [
+                pdl1,
+                pdl2,
+                pdl3,
+                pdl4,
+              ] = previousDlShapes;
+
+              const driftStart = 4.85;
+              const driftDuration = 0.5;
+
+              timeline
+                .to(
+                  pdl1,
+                  {
+                    left: "38%",
+                    top: "68%",
+                    width: "10%",
+                    height: "11%",
+                    duration: driftDuration,
+                    ease: "power3.inOut",
+                  },
+                  driftStart
+                )
+                .to(
+                  pdl2,
+                  {
+                    left: "50%",
+                    top: "68%",
+                    width: "10%",
+                    height: "11%",
+                    duration: driftDuration,
+                    ease: "power3.inOut",
+                  },
+                  driftStart
+                )
+                .to(
+                  pdl3,
+                  {
+                    left: "39%",
+                    top: "80%",
+                    width: "10%",
+                    height: "11%",
+                    duration: driftDuration,
+                    ease: "power3.inOut",
+                  },
+                  driftStart
+                )
+                .to(
+                  pdl4,
+                  {
+                    left: "51%",
+                    top: "80%",
+                    width: "10%",
+                    height: "11%",
+                    duration: driftDuration,
+                    ease: "power3.inOut",
+                  },
+                  driftStart
+                );
+
+
+              const mergeStart = driftStart + driftDuration;
+const mergeDuration = 0.6;
+
+const dotSpotA = {
+  left: "45%",
+  top: "74%",
+  width: dotDiameter,
+  height: dotDiameter,
+};
+
+timeline
+  .to(
+    [pdl1, pdl2, pdl3, pdl4],
+    {
+      ...dotSpotA,
+      opacity: 1,
+      duration: mergeDuration,
+      ease: "power3.inOut",
+      stagger: 0,
+    },
+    mergeStart
+  );
+
+              const travelDot = section.querySelector(
+                ".strategy-travel-dot"
+              );
+
+              const fofCircle = panels[2]?.querySelector(
+                ".strategy-fof-circle"
+              );
+
+              if (travelDot) {
+                const dotFadeInStart = mergeStart + mergeDuration;
+const dotFadeInDuration = 0.01;
+
+timeline.to(
+  [pdl1, pdl2, pdl3, pdl4],
+  {
+    opacity: 0,
+    duration: dotFadeInDuration,
+  },
+  dotFadeInStart
+);
+
+timeline.to(
+  travelDot,
+  {
+    opacity: 1,
+    scale: 1,
+    left: dotSpotA.left,
+    top: dotSpotA.top,
+    width: dotSpotA.width,
+    height: dotSpotA.height,
+    duration: dotFadeInDuration,
+    ease: "none",
+  },
+  dotFadeInStart
+);
+
+                const travelStart = dotFadeInStart + dotFadeInDuration + 0.1;
+                const travelDuration = 0.7;
+                const dotSpotB = { ...dotSpotA };
+
+                timeline.to(
+                  travelDot,
+                  {
+                    ...dotSpotB,
+                    duration: travelDuration,
+                    ease: "power2.inOut",
+                  },
+                  travelStart
+                );
+
+
+                const arriveStart = travelStart + travelDuration;
+                const arriveDuration = 0.35;
+
+                timeline.to(
+                  travelDot,
+                  {
+                    opacity: 0,
+                    duration: arriveDuration,
+                    ease: "power1.inOut",
+                  },
+                  arriveStart
+                );
+
+                if (fofCircle) {
+                  timeline.to(
+                    fofCircle,
+                    {
+                      opacity: 1,
+                      duration: arriveDuration,
+                      ease: "power1.inOut",
+                    },
+                    arriveStart
+                  );
+                }
+
+
+                const fofHalfTop = panels[2]?.querySelector(
+  ".strategy-fof-half-top"
+);
+
+const fofHalfBottom = panels[2]?.querySelector(
+  ".strategy-fof-half-bottom"
+);
+
+if (fofHalfTop && fofHalfBottom && fofCircleEl) {
+
+  const splitStart =
+    arriveStart + arriveDuration + 0.15;
+
+  const splitDuration = 0.65;
+
+  timeline.to(
+    fofHalfTop,
+    {
+      y: -26,
+      duration: splitDuration,
+      ease: "power3.inOut",
+    },
+    splitStart
+  );
+
+  const descendStart =
+    splitStart + splitDuration + 0.2;
+
+  const descendDuration = 1.2;
+
+  timeline.to(
+    fofCircleEl,
+    {
+      top: "40%",
+      duration: descendDuration,
+      ease: "power2.inOut",
+    },
+    descendStart
+  );
+
+
+  const rotateBottomStart =
+    descendStart + descendDuration + 0.2;
+
+  const rotateBottomDuration = 1.2;
+
+  timeline.to(
+    fofHalfBottom,
+    {
+      rotation: -180,
+      svgOrigin: "100 100",
+      duration: rotateBottomDuration,
+      ease: "power3.inOut",
+    },
+    rotateBottomStart
+  );
+
+  const moveBottomDownStart =
+  rotateBottomStart + rotateBottomDuration + 0.2;
+
+const moveBottomDownDuration = 0.8;
+
+timeline.to(
+  fofHalfBottom,
+  {
+    y: 200,
+    duration: moveBottomDownDuration,
+    ease: "power2.inOut",
+  },
+  moveBottomDownStart
+);
+
+
+const growShapesStart =
+  moveBottomDownStart + moveBottomDownDuration + 0.2;
+
+const growShapesDuration = 1.0;
+
+timeline.to(
+  [fofHalfTop, fofHalfBottom],
+  {
+    scale: 3.0,
+    transformOrigin: "center center",
+    duration: growShapesDuration,
+    ease: "power2.inOut",
+  },
+  growShapesStart
+);
+
+const shrinkDownStart =
+  growShapesStart + growShapesDuration + 0.2;
+
+const shrinkDownDuration = 1.2;
+
+timeline.to(
+  fofHalfTop,
+  {
+    scale: 1,
+    y: 150,
+    duration: shrinkDownDuration,
+    ease: "power2.inOut",
+  },
+  shrinkDownStart
+);
+timeline.to(
+  fofHalfBottom,
+  {
+    scale: 1,
+    y: 250,
+    duration: shrinkDownDuration,
+    ease: "power2.inOut",
+  },
+  shrinkDownStart
+);
+
+const moveBothDownStart =
+  shrinkDownStart + shrinkDownDuration + 0.2;
+
+const moveBothDownDuration = 1.2;
+timeline.to(
+  fofHalfTop,
+  {
+    y: 350,
+    duration: moveBothDownDuration,
+    ease: "power2.inOut",
+  },
+  moveBothDownStart
+);
+
+timeline.to(
+  fofHalfBottom,
+  {
+    y: 450,
+    duration: moveBothDownDuration,
+    ease: "power2.inOut",
+  },
+  moveBothDownStart
+);
+
+const rotateBackStart =
+  moveBothDownStart + moveBothDownDuration + 0.2;
+
+const rotateBackDuration = 1.2;
+
+timeline.to(
+  fofHalfBottom,
+  {
+    rotation: 0,
+    duration: rotateBackDuration,
+    ease: "power3.inOut",
+  },
+  rotateBackStart
+);
+}
+              }
+            }
+          }
+
+
+
+
 
           timeline
             .to(
               previousImage,
               {
-                scale: 1.08,
+                scale: 1.05,
                 opacity: 0,
-                duration: 0.55,
+                y: -25,
+                duration: 1.3,
+                ease: "power2.inOut",
               },
               position
             )
@@ -492,7 +1014,7 @@ const StrategySection = () => {
               {
                 y: -35,
                 opacity: 0,
-                duration: 0.42,
+                duration: 0.55,
               },
               position
             )
@@ -502,7 +1024,7 @@ const StrategySection = () => {
               {
                 y: -20,
                 opacity: 0,
-                duration: 0.38,
+                duration: 0.48,
               },
               position
             )
@@ -512,8 +1034,8 @@ const StrategySection = () => {
               {
                 y: -15,
                 opacity: 0,
-                stagger: 0.025,
-                duration: 0.32,
+                stagger: 0.03,
+                duration: 0.4,
               },
               position
             )
@@ -523,31 +1045,19 @@ const StrategySection = () => {
               {
                 scale: 1.08,
                 opacity: 0,
-                duration: 0.45,
+                duration: 0.55,
               },
               position
             )
 
-            /*
-            Incoming
-            */
-
-            .set(
+            .to(
               panel,
               {
-                autoAlpha: 1,
+                clipPath: "inset(0% 0% 0% 0%)",
+                duration: 1.3,
+                ease: "power2.inOut",
               },
-              position + 0.22
-            )
-
-            .to(
-              image,
-              {
-                scale: 1,
-                opacity: 1,
-                duration: 0.7,
-              },
-              position + 0.22
+              position
             )
 
             .to(
@@ -555,19 +1065,91 @@ const StrategySection = () => {
               {
                 scale: 1,
                 opacity: 1,
-                duration: 0.7,
+                duration: 0.9,
               },
-              position + 0.22
-            )
+              position + 0.28
+            );
 
+          if (index === 1) {
+            const dlShapes = panel.querySelectorAll(".strategy-dl-shape");
+            if (dlShapes.length) {
+              timeline.to(
+                dlShapes,
+                {
+                  opacity: 1,
+                  scale: 1,
+                  y: 0,
+                  stagger: 0.1,
+                  duration: 0.75,
+                  ease: "power3.out",
+                },
+                position + 0.4
+              );
+
+
+              const [dl1, dl2, dl3, dl4] = dlShapes;
+
+              timeline
+                .to(
+                  dl1,
+                  {
+                    left: "32%",
+                    top: "36%",
+                    width: "16%",
+                    height: "18%",
+                    duration: 0.7,
+                    ease: "power3.inOut",
+                  },
+                  position + 1.1
+                )
+                .to(
+                  dl2,
+                  {
+                    left: "50%",
+                    top: "36%",
+                    width: "16%",
+                    height: "18%",
+                    duration: 0.7,
+                    ease: "power3.inOut",
+                  },
+                  position + 1.1
+                )
+                .to(
+                  dl3,
+                  {
+                    left: "35%",
+                    top: "55%",
+                    width: "16%",
+                    height: "18%",
+                    duration: 0.7,
+                    ease: "power3.inOut",
+                  },
+                  position + 1.1
+                )
+                .to(
+                  dl4,
+                  {
+                    left: "53%",
+                    top: "55%",
+                    width: "16%",
+                    height: "18%",
+                    duration: 0.7,
+                    ease: "power3.inOut",
+                  },
+                  position + 1.1
+                );
+            }
+          }
+
+          timeline
             .to(
               title,
               {
                 y: 0,
                 opacity: 1,
-                duration: 0.65,
+                duration: 0.8,
               },
-              position + 0.32
+              position + 0.42
             )
 
             .to(
@@ -575,9 +1157,9 @@ const StrategySection = () => {
               {
                 y: 0,
                 opacity: 1,
-                duration: 0.5,
+                duration: 0.65,
               },
-              position + 0.43
+              position + 0.56
             )
 
             .to(
@@ -585,19 +1167,219 @@ const StrategySection = () => {
               {
                 y: 0,
                 opacity: 1,
-                stagger: 0.05,
-                duration: 0.42,
+                stagger: 0.06,
+                duration: 0.55,
               },
-              position + 0.5
+              position + 0.65
             );
+            
+            if (index === 3 && ffCircle) {
+        const ffShape = ffCircle.querySelector(".ff-main-shape");
+        const ffRectTop = ffCircle.querySelector(".ff-rect-top");
+        const ffRectBottom = ffCircle.querySelector(".ff-rect-bottom");
+        const ffHexTop = ffCircle.querySelector(".ff-hex-top");
+        const ffHexBottom = ffCircle.querySelector(".ff-hex-bottom");
+
+  timeline.to(
+    ffCircle,
+    {
+      opacity: 1,
+      scale: 1,
+      duration: 0.6,
+      ease: "power2.out",
+    },
+    position + 0.8
+  );
+
+  if (ffShape) {
+    timeline.to(
+  ffShape,
+  {
+    attr: {
+      rx: 0,
+      ry: 0,
+    },
+    y: 35,
+    duration: 2,
+    ease: "none",
+  },
+  position + 1.4
+);
+   if (ffRectTop && ffRectBottom) {
+  
+  gsap.set(ffRectTop, {
+    attr: { x: 30, y: 67.5, width: 140, height: 35 },
+    opacity: 0,
+    y: 0,
+  });
+
+  gsap.set(ffRectBottom, {
+    attr: { x: 30, y: 67.5, width: 140, height: 35 },
+    opacity: 0,
+    y: 0,
+  });
+
+  const disperseStart = position + 3.6;
+
+  const squareDownStart = disperseStart - 0.45;
+
+  timeline.to(
+    ffShape,
+    {
+      y: 50,
+      duration: 0.55,
+      ease: "power2.inOut",
+    },
+    squareDownStart
+  );
+
+  timeline.to(
+    ffShape,
+    {
+      opacity: 0,
+      scaleY: 0.92,
+      duration: 0.65,
+      ease: "power2.inOut",
+    },
+    disperseStart
+  );
+
+  timeline.to(
+    ffRectTop,
+    {
+      opacity: 1,
+      y: -47.5,
+      duration: 0.7,
+      ease: "power3.inOut",
+    },
+    disperseStart
+  );
+
+  timeline.to(
+    ffRectBottom,
+    {
+      opacity: 1,
+      y: 12.5,
+      duration: 0.7,
+      ease: "power3.inOut",
+    },
+    disperseStart
+  );
+
+  const moveToCenterStart = disperseStart + 0.9;
+  const moveToCenterDuration = 0.9;
+
+  timeline.to(
+    ffRectTop,
+    {
+      y: -15,
+      duration: moveToCenterDuration,
+      ease: "power2.inOut",
+    },
+    moveToCenterStart
+  );
+
+  timeline.to(
+    ffRectBottom,
+    {
+      y: 45,
+      duration: moveToCenterDuration,
+      ease: "power2.inOut",
+    },
+    moveToCenterStart
+  );
+
+  timeline.to(
+    ffCircle,
+    {
+      top: "56%",
+      duration: moveToCenterDuration,
+      ease: "power2.inOut",
+    },
+    moveToCenterStart
+  );
+
+  const morphStart = moveToCenterStart + moveToCenterDuration + 0.2;
+  const morphDuration = 0.7;
+
+  if (ffHexTop) {
+    timeline.to(
+      ffRectTop,
+      {
+        opacity: 0,
+        duration: morphDuration,
+        ease: "power2.inOut",
+      },
+      morphStart
+    );
+
+    timeline.to(
+      ffHexTop,
+      {
+        opacity: 1,
+        duration: morphDuration,
+        ease: "power2.inOut",
+      },
+      morphStart
+    );
+  }
+
+  if (ffHexBottom) {
+    timeline.to(
+      ffRectBottom,
+      {
+        opacity: 0,
+        duration: morphDuration,
+        ease: "power2.inOut",
+      },
+      morphStart
+    );
+
+    timeline.to(
+      ffHexBottom,
+      {
+        opacity: 1,
+        duration: morphDuration,
+        ease: "power2.inOut",
+      },
+      morphStart
+    );
+  }
+  const growStart = morphStart + morphDuration + 0.2;
+  const growDuration = 1.0;
+
+  if (ffHexTop) {
+    timeline.to(
+      ffHexTop,
+      {
+        scale: 1.6,
+        y: -70,
+        svgOrigin: "100 46.328",
+        duration: growDuration,
+        ease: "power2.inOut",
+      },
+      growStart
+    );
+  }
+
+  if (ffHexBottom) {
+    timeline.to(
+      ffHexBottom,
+      {
+        scale: 1.6,
+        y: 70,
+        svgOrigin: "100 138.984",
+        duration: growDuration,
+        ease: "power2.inOut",
+      },
+      growStart
+    );
+  }
+}
+  }
+}
         }
       );
-
-      /*
-      =====================================================
-      NAVIGATION CLICK
-      =====================================================
-      */
 
       const navigationHandlers = [];
 
@@ -621,12 +1403,6 @@ const StrategySection = () => {
           });
         }
       );
-
-      /*
-      =====================================================
-      CLEANUP
-      =====================================================
-      */
 
       return () => {
         navigationHandlers.forEach(
@@ -656,12 +1432,6 @@ const StrategySection = () => {
     }
   );
 
-  /*
-  =========================================================
-  NAVIGATION ROUTES
-  =========================================================
-  */
-
   const getStrategyPath = (strategy) => {
     const paths = {
       "private-equity":
@@ -683,23 +1453,12 @@ const StrategySection = () => {
     );
   };
 
-  /*
-  =========================================================
-  RENDER
-  =========================================================
-  */
-
   return (
     <section
       ref={sectionRef}
       className="strategy-section"
     >
       <div className="strategy-stage">
-
-        {/* ================================================
-            LEFT NAVIGATION
-        ================================================= */}
-
         <nav
           className="strategy-navigation"
           aria-label="Investment strategies"
@@ -737,12 +1496,7 @@ const StrategySection = () => {
           )}
         </nav>
 
-        {/* ================================================
-            PANELS
-        ================================================= */}
-
         <div className="strategy-panels">
-
           {strategyData.map(
             (strategy, index) => (
               <article
@@ -774,96 +1528,114 @@ const StrategySection = () => {
                   }
                 }}
               >
-
-                {/* ==========================================
-                    ORGANIC RED ANIMATION
-                =========================================== */}
-
                 <div className="strategy-red-layer">
+                  {index === 0 && (
+                    <div className="strategy-rectangles-container">
+                      <div className="strategy-rect strategy-rect-top" />
+                      <div className="strategy-rect strategy-rect-bottom" />
+                      <div className="strategy-rect strategy-rect-extra-a" />
+                      <div className="strategy-rect strategy-rect-extra-b" />
+                    </div>
+                  )}
 
-                  <svg
-                    className="strategy-red-svg"
-                    viewBox="0 0 800 800"
-                    aria-hidden="true"
-                  >
+                  {index === 1 && (
+                    <div className="strategy-dl-container">
+                      <div className="strategy-dl-shape strategy-dl-1">
+                        <DLPath />
+                      </div>
+                      <div className="strategy-dl-shape strategy-dl-2">
+                        <DLPath />
+                      </div>
+                      <div className="strategy-dl-shape strategy-dl-3">
+                        <DLPath />
+                      </div>
+                      <div className="strategy-dl-shape strategy-dl-4">
+                        <DLPath />
+                      </div>
+                    </div>
+                  )}
 
-                    {/* Main organic orbit */}
+                  {index === 2 && (
+                    <div className="strategy-fof-container">
+                      <div className="strategy-fof-circle">
+                        <svg
+                          viewBox="0 0 200 200"
+                          className="strategy-fof-circle-svg"
+                        >
+                          <g className="strategy-fof-half strategy-fof-half-bottom">
+                            <path d="M10,100 A90,90 0 0,0 190,100 Z" />
+                          </g>
+                          <g className="strategy-fof-half strategy-fof-half-top">
+                            <path d="M10,100 A90,90 0 0,1 190,100 Z" />
+                          </g>
+                        </svg>
+                      </div>
+                    </div>
+                  )}
+                  {index === 3 && (
+  <div className="strategy-ff-container">
+    <div className="strategy-ff-circle">
+      <svg
+        viewBox="0 0 200 200"
+        className="strategy-ff-circle-svg"
+        style={{ overflow: "visible" }}
+      >
+      <rect
+  className="ff-main-shape"
+  x="10"
+  y="10"
+  width="180"
+  height="180"
+  rx="90"
+  ry="90"
+  fill="#e41613"
+/>
 
-                    <ellipse
-                      className="strategy-red-orbit"
-                      cx="400"
-                      cy="400"
-                      rx="265"
-                      ry="310"
-                    />
+<rect
+  className="ff-rect-top"
+  x="32.5"
+  y="67.5"
+  width="180"
+  height="50"
+  rx="4"
+  fill="#e41613"
+/>
 
-                    {/* Secondary orbit */}
+<rect
+  className="ff-rect-bottom"
+  x="32.5"
+  y="67.5"
+  width="180"
+  height="50"
+  rx="4"
+  fill="#e41613"
+/>
+<g
+  className="ff-hex-top"
+  transform="translate(100,92.656) scale(0.32)"
+  opacity="0"
+>
+  <path
+    d="M-289.55089820359285,-184.7604790419162 C-289.55089820359285,-184.7604790419162 0,-289.55089820359285 0,-289.55089820359285 C0,-289.55089820359285 289.55089820359285,-184.7604790419162 289.55089820359285,-184.7604790419162 C289.55089820359285,-184.7604790419162 289.55089820359285,0 289.55089820359285,0 C289.55089820359285,0 5,0 -289.55089820359285,0 C-289.55089820359285,0 -289.55089820359285,-184.7604790419162 -289.55089820359285,-184.7604790419162 Z"
+    fill="#e41613"
+  />
+</g>
 
-                    <ellipse
-                      className="strategy-red-orbit-inner"
-                      cx="400"
-                      cy="400"
-                      rx="205"
-                      ry="270"
-                    />
-
-                    {/* Organic curved loop */}
-
-                    <path
-                      className="strategy-red-curve"
-                      d="
-                        M 180 500
-                        C 240 210,
-                          490 120,
-                          620 290
-                        C 720 420,
-                          620 610,
-                          450 650
-                        C 270 690,
-                          140 620,
-                          180 500
-                      "
-                    />
-
-                    {/* Small secondary curve */}
-
-                    <path
-                      className="strategy-red-curve strategy-red-curve-small"
-                      d="
-                        M 230 370
-                        C 330 180,
-                          550 190,
-                          620 370
-                        C 680 520,
-                          510 650,
-                          330 600
-                      "
-                    />
-
-                    {/* Main red point */}
-
-                    <circle
-                      className="strategy-red-dot"
-                      cx="618"
-                      cy="292"
-                      r="9"
-                    />
-
-                    {/* Secondary red point */}
-
-                    <circle
-                      className="strategy-red-small-dot"
-                      cx="230"
-                      cy="370"
-                      r="5"
-                    />
-
-                  </svg>
+<g
+  className="ff-hex-bottom"
+  transform="translate(100,185.312) scale(0.32)"
+  opacity="0"
+>
+  <path
+    d="M-289.55089820359285,-184.7604790419162 C-289.55089820359285,-184.7604790419162 0,-289.55089820359285 0,-289.55089820359285 C0,-289.55089820359285 289.55089820359285,-184.7604790419162 289.55089820359285,-184.7604790419162 C289.55089820359285,-184.7604790419162 289.55089820359285,0 289.55089820359285,0 C289.55089820359285,0 5,0 -289.55089820359285,0 C-289.55089820359285,0 -289.55089820359285,-184.7604790419162 -289.55089820359285,-184.7604790419162 Z"
+    fill="#e41613"
+  />
+</g>
+      </svg>
+    </div>
+  </div>
+)}
                 </div>
-
-                {/* ==========================================
-                    IMAGE
-                =========================================== */}
 
                 <div className="strategy-visual">
                   <img
@@ -873,10 +1645,6 @@ const StrategySection = () => {
                     draggable="false"
                   />
                 </div>
-
-                {/* ==========================================
-                    TITLE
-                =========================================== */}
 
                 <h2 className="strategy-title">
                   {strategy.title.map(
@@ -891,12 +1659,7 @@ const StrategySection = () => {
                   )}
                 </h2>
 
-                {/* ==========================================
-                    RIGHT INFORMATION
-                =========================================== */}
-
                 <div className="strategy-information">
-
                   <p className="strategy-description">
                     {strategy.description}
                   </p>
@@ -922,12 +1685,7 @@ const StrategySection = () => {
                       )
                     )}
                   </div>
-
                 </div>
-
-                {/* ==========================================
-                    OPEN BUTTON
-                =========================================== */}
 
                 <button
                   type="button"
@@ -945,16 +1703,12 @@ const StrategySection = () => {
                 >
                   <span>↗</span>
                 </button>
-
               </article>
             )
           )}
-
         </div>
 
-        {/* ================================================
-            COUNTER
-        ================================================= */}
+        <div className="strategy-travel-dot" />
 
         <div className="strategy-counter">
           <span className="strategy-current">
@@ -969,7 +1723,6 @@ const StrategySection = () => {
             ).padStart(2, "0")}
           </span>
         </div>
-
       </div>
     </section>
   );
