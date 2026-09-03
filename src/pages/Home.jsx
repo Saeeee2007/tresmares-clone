@@ -5,6 +5,7 @@ import About from "../components/About/About";
 import AboutStats from "../components/AboutStats/AboutStats";
 import FinancialSolutions from "../components/FinancialSolutions/FinancialSolutions";
 import StrategySection from "../components/StrategySection/StrategySection";
+import CarousalSection from "../components/CarousalSection";
 import "./Home.scss";
 
 const Home = () => {
@@ -47,6 +48,7 @@ const Home = () => {
 
         {/* STRATEGIES */}
         <StrategySection />
+        <CarousalSection/>
       </main>
     </div>
   );

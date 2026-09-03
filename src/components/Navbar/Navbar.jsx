@@ -1,4 +1,5 @@
 import "./Navbar.scss";
+import { Link } from "react-router-dom";
 
 const Navbar = () => {
   return (
@@ -21,17 +22,21 @@ const Navbar = () => {
           Financial Solutions
         </a>
 
-        <a href="#portfolio">
-          Portfolio
-        </a>
+        <Link to="/portfolio">
+         Portfolio
+        </Link>
 
-        <a href="#team">
-          Team
-        </a>
+        <Link to="/investors">
+         Investors
+        </Link>
 
-        <a href="#contact">
-          Contact
-        </a>
+        <Link to="/team">
+         Team
+        </Link>
+
+        <Link to="/contact">
+         Contact
+        </Link>
 
       </nav>
 

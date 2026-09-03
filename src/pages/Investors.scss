@@ -1,0 +1,174 @@
+.investors-hero {
+  background: #f2f2f0;
+  margin-top: var(--navbar-height, 80px);
+  padding: 64px 24px 96px;
+  text-align: center;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica,
+    Arial, sans-serif;
+
+  &__eyebrow {
+    display: block;
+    font-size: 13px;
+    color: #a3a3a3;
+    margin-bottom: 24px;
+  }
+
+  &__heading {
+    margin: 0 auto;
+    max-width: 780px;
+    font-weight: 400;
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.25;
+    color: #262626;
+  }
+}
+
+.investors-funds {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #f2f2f0;
+  border-top: 1px solid #e3e3e3;
+  border-left: 1px solid #e3e3e3;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica,
+    Arial, sans-serif;
+
+  @media (max-width: 900px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+
+  &__card {
+    position: relative;
+    display: block;
+    min-height: 260px;
+    padding: 32px;
+    border-right: 1px solid #e3e3e3;
+    border-bottom: 1px solid #e3e3e3;
+    text-decoration: none;
+    color: inherit;
+
+    &:hover .investors-funds__arrow {
+      border-color: #1a1a1a;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    max-width: 260px;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 1.35;
+    color: #262626;
+  }
+
+  &__arrow {
+    position: absolute;
+    right: 32px;
+    bottom: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #d9d9d9;
+    color: #1a1a1a;
+  }
+}
+
+.investors-cta {
+  position: relative;
+  background: #262626;
+  padding: 80px 24px 100px;
+  text-align: center;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica,
+    Arial, sans-serif;
+
+  &__heading {
+    margin: 0 auto 28px;
+    max-width: 900px;
+    font-weight: 500;
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.2;
+    color: #ffffff;
+
+    span {
+      opacity: 0;
+    }
+  }
+
+  &__contact-link {
+    display: inline-block;
+    font-size: 14px;
+    color: #ffffff;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    margin-bottom: 90px;
+  }
+
+  &__track-wrapper {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  &__track {
+    display: flex;
+    align-items: center;
+    gap: 200px;
+    width: max-content;
+    will-change: transform;
+
+    @media (max-width: 900px) {
+      gap: 80px;
+    }
+  }
+
+  &__item {
+    flex: none;
+    width: 138px;
+    height: 138px;
+    overflow: hidden;
+
+    @media (max-width: 600px) {
+      width: 100px;
+      height: 100px;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(100%);
+    }
+  }
+
+  &__socials {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 90px;
+
+    @media (max-width: 600px) {
+      margin-top: 56px;
+    }
+  }
+
+  &__social {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #4a4a4a;
+    color: #ffffff;
+    background: none;
+
+    &:hover {
+      border-color: #ffffff;
+    }
+  }
+}

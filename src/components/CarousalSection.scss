@@ -1,0 +1,17 @@
+.carousel-section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.carousel-section h2 span {
+  opacity: 0;
+}
+.carousel-section h2 {
+  font-size: 60px;
+}
+.highlight {
+  color: #e41613;
+}
