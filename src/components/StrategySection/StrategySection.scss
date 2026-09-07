@@ -1,6 +1,7 @@
 .strategy-section {
   position: relative;
-  height: 400vh;
+  /* Give each of the four strategy panels more scroll distance before transitioning. */
+  height: 560vh;
   background: #2b2b2b;
   color: #2b2b2b;
 }
@@ -18,6 +19,63 @@
 .strategy-panel { position: absolute; inset: 0; }
 
 .strategy-panel { overflow: hidden; pointer-events: none; }
+
+/* Solid fallback compositions keep each strategy legible while its scroll
+   transition is in progress (the source artwork itself is intentionally pale). */
+.strategy-panel::before,
+.strategy-panel::after {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  background: #e41613;
+  content: "";
+  pointer-events: none;
+}
+
+.strategy-panel:nth-child(2)::before {
+  top: 12%;
+  left: 42%;
+  width: 14vw;
+  height: 70vh;
+  clip-path: polygon(0 0, 100% 0, 100% 36%, 37% 100%, 0 100%);
+}
+.strategy-panel:nth-child(2)::after {
+  right: 9%;
+  bottom: 13%;
+  width: 30vw;
+  height: 18vh;
+  clip-path: polygon(0 64%, 64% 0, 100% 0, 36% 100%, 0 100%);
+}
+
+.strategy-panel:nth-child(3)::before {
+  top: 8%;
+  right: 15%;
+  width: min(38vw, 620px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.strategy-panel:nth-child(3)::after {
+  right: 2%;
+  bottom: -25%;
+  width: min(52vw, 820px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.strategy-panel:nth-child(4)::before {
+  top: 14%;
+  left: 38%;
+  width: min(30vw, 500px);
+  height: min(66vh, 620px);
+  clip-path: polygon(50% 0, 100% 18%, 100% 82%, 50% 100%, 0 82%, 0 18%);
+}
+.strategy-panel:nth-child(4)::after {
+  right: 9%;
+  bottom: 9%;
+  width: min(22vw, 380px);
+  height: min(22vw, 380px);
+  border-radius: 50%;
+}
 
 .strategy-navigation {
   position: absolute;
@@ -57,8 +115,13 @@
   transform: translate(-50%, -50%);
 }
 
-.strategy-visual { z-index: 1; width: 100%; height: 100%; background: #d5d5d5; }
-.strategy-image { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: darken; will-change: transform, opacity; }
+.strategy-visual { z-index: 1; width: 100%; height: 100%; background: #f1f1ef; }
+.strategy-image { display: block; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: normal; filter: contrast(1.13); will-change: transform, opacity; }
+
+/* Each strategy image is intentionally subtle, but remains visibly distinct. */
+.strategy-panel:nth-child(2) .strategy-image { object-position: 62% 42%; }
+.strategy-panel:nth-child(3) .strategy-image { object-position: 70% 45%; filter: contrast(1.24) brightness(.96); }
+.strategy-panel:nth-child(4) .strategy-image { object-position: 50% 42%; filter: contrast(1.24) brightness(.95); }
 
 .strategy-red-layer {
   position: absolute;
@@ -101,7 +164,7 @@
   height: clamp(44px, 7vw, 104px);
 }
 
-.strategy-red-block-motion { display: block; width: 100%; height: 100%; background: #e41613; }
+.strategy-red-block-motion { display: block; width: 100%; height: 100%; background: #e41613; clip-path: polygon(0 0, 86% 0, 100% 15%, 100% 100%, 14% 100%, 0 85%); }
 .strategy-red-block:nth-child(1) { top: 13%; left: 69%; width: clamp(20px, 2.7vw, 42px); height: clamp(78px, 12vw, 180px); }
 .strategy-red-block:nth-child(2) { top: 63%; left: 19%; width: clamp(15px, 1.6vw, 26px); height: clamp(54px, 8vw, 120px); }
 .strategy-red-block:nth-child(3) { top: 70%; left: 73%; width: clamp(28px, 3.8vw, 60px); height: clamp(28px, 3.8vw, 60px); }
@@ -110,7 +173,8 @@
 .strategy-red-blocks--direct-lending { transform: translate(-50%, -50%) rotate(22deg); }
 .strategy-red-blocks--fund-of-funds { transform: translate(-50%, -50%) rotate(-27deg) scale(.92); }
 .strategy-red-blocks--fund-financing { transform: translate(-50%, -50%) rotate(44deg) scale(1.06); }
-.strategy-ornament { z-index: 2; width: min(55vw, 830px); height: min(84vh, 830px); pointer-events: none; will-change: transform, opacity; }
+
+.strategy-ornament { z-index: 3; width: min(55vw, 830px); height: min(84vh, 830px); pointer-events: none; will-change: transform, opacity; }
 .strategy-ornament svg { width: 100%; height: 100%; overflow: visible; }
 .strategy-orbit,
 .strategy-orbit-path { fill: none; stroke: #c72f2c; stroke-width: 1.3; vector-effect: non-scaling-stroke; }
@@ -124,7 +188,7 @@
 .strategy-ornament--fund-financing { transform: translate(-50%, -50%) rotate(45deg) scale(1.05); }
 
 .strategy-title {
-  z-index: 3;
+  z-index: 4;
   width: 50.75vw;
   margin: 0;
   color: #161616;
@@ -144,7 +208,10 @@
   width: 100%;
   transform: none;
 }
-.strategy-description { position: absolute; bottom: 5vw; left: 5vw; width: 20vw; margin: 0; font-size: clamp(13px, 1.08vw, 17px); font-weight: 700; line-height: 1.45; letter-spacing: -.02em; }
+.strategy-description { position: absolute; bottom: 8vw; left: 5vw; width: 20vw; margin: 0; font-size: clamp(13px, 1.08vw, 17px); font-weight: 700; line-height: 1.45; letter-spacing: -.02em; }
+.strategy-cta { position: absolute; z-index: 6; bottom: 5vw; left: 5vw; color: inherit; font-size: 12px; font-weight: 700; letter-spacing: -.02em; pointer-events: auto; text-decoration: none; }
+.strategy-cta span { display: inline-block; margin-left: 4px; transition: transform .25s ease; }
+.strategy-cta:hover span, .strategy-cta:focus-visible span { transform: translate(3px, -3px); }
 .strategy-metrics { position: absolute; right: 5vw; bottom: 5vw; display: flex; width: 8.333vw; flex-direction: column; gap: 2.083vw; margin: 0; }
 .strategy-metric { margin: 0; }
 .strategy-metric dt { margin-bottom: 8px; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
@@ -157,7 +224,7 @@
 }
 
 @media (max-width: 700px) {
-  .strategy-section { height: 400svh; }
+  .strategy-section { height: 560svh; }
   .strategy-navigation { top: 48px; right: 17px; left: 17px; display: flex; justify-content: space-between; gap: 0; transform: none; }
   .strategy-nav-item { flex-direction: column; gap: 4px; }
   .strategy-nav-item::before { display: none; }
@@ -166,7 +233,8 @@
   .strategy-red-layer { top: 42%; left: 50%; width: 108vw; height: 60vh; }
   .strategy-red-blocks { top: 42%; left: 50%; width: 108vw; height: 60vh; }
   .strategy-title { width: 95vw; font-size: clamp(51px, 14vw, 82px); line-height: .8; }
-  .strategy-description { bottom: 29.722vw; left: 7.5vw; width: 53.056vw; font-size: 11px; line-height: 1.4; }
+  .strategy-description { bottom: 37vw; left: 7.5vw; width: 53.056vw; font-size: 11px; line-height: 1.4; }
+  .strategy-cta { bottom: 29.722vw; left: 7.5vw; font-size: 10px; }
   .strategy-metrics { right: 11.111vw; bottom: 26.944vw; width: 22.222vw; gap: 2.5vw; }
   .strategy-metric dt { margin-bottom: 5px; font-size: 7px; }
   .strategy-metric dd { font-size: 13px; text-align: left; }

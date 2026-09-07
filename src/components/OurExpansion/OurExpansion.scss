@@ -1,208 +1,51 @@
-// src/components/OurExpansion/OurExpansion.scss
+$red: #ed1111;
+$ink: #282828;
 
-$expansion-red: #c8102e;
-$expansion-charcoal: #1a1a1a;
-$expansion-grey: #8a8a8a;
-$expansion-bg: #ffffff;
+.our-expansion { position: relative; height: 100vh; background: #fff; color: $ink; }
+.our-expansion__sticky { position: relative; height: 100vh; overflow: hidden; isolation: isolate; touch-action: pan-y; }
+.our-expansion__waves { position: absolute; top: -82vh; right: -12vw; width: 82vw; height: 102vh; opacity: .42; background: repeating-radial-gradient(ellipse 76% 44% at 55% 60%, transparent 0 8px, rgba(110, 110, 110, .13) 9px 10px, transparent 11px 18px); transform: rotate(11deg); }
+.our-expansion__intro { position: absolute; z-index: 5; top: 4%; left: 50%; width: min(1090px, 82vw); text-align: center; transform: translateX(-50%); pointer-events: none; }
+.our-expansion__intro p { margin: 0 0 2.9rem; color: #8b8b8b; font-size: .87rem; }
+.our-expansion__intro h2 { display: flex; flex-wrap: wrap; justify-content: center; margin: 0; font-size: clamp(3.4rem, 5.3vw, 6.5rem); font-weight: 400; letter-spacing: -.075em; line-height: .9; }
+.our-expansion__intro h2 span { white-space: nowrap; }
+.our-expansion__intro h2 span:first-child, .our-expansion__intro h2 span:last-child { flex-basis: 100%; }
+.our-expansion__intro h2 span:nth-child(3) { margin-left: .18em; }
+.our-expansion__intro .is-highlight { color: $red; }
+.our-expansion__next { position: absolute; z-index: 7; top: 44%; left: max(8vw, calc(50% - 500px)); display: grid; width: 34px; height: 34px; padding: 0; place-items: center; border: 0; border-radius: 50%; background: $red; color: #fff; font-size: 1rem; line-height: 1; cursor: pointer; transition: transform .2s ease, background .2s ease; }
+.our-expansion__next:hover, .our-expansion__next:focus-visible { background: #c90d0d; transform: translateY(3px); }
+.our-expansion__orbit { position: absolute; inset: 0; z-index: 3; cursor: grab; }
+.our-expansion__card { position: absolute; top: 0; left: 0; width: clamp(140px, 10.42vw, 200px); margin: 0; transform-origin: center; pointer-events: auto; will-change: transform, opacity; }
+.our-expansion__card img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform .35s; }
+.our-expansion__card:hover img { transform: scale(1.025); }
+.our-expansion__card figcaption { position: absolute; top: 10%; right: 0; left: 0; margin: 0; color: $ink; font-size: clamp(1rem, 1.35vw, 1.5rem); letter-spacing: -.06em; text-align: center; opacity: 0; transform: translateY(10px); transition: .22s; pointer-events: none; }
+.our-expansion__card figcaption span { display: block; margin-bottom: .55rem; font-size: .66em; }
+.our-expansion__card.is-centre figcaption { opacity: .58; transform: translateY(0); }
+.our-expansion__card:hover figcaption { opacity: 1; transform: translateY(0); }
+.our-expansion__support-copy { position: absolute; z-index: 6; top: 68%; left: 50%; width: min(655px, 80vw); margin: 0; font-size: clamp(1.25rem, 1.75vw, 2rem); letter-spacing: -.055em; line-height: 1.18; text-align: center; transform: translateX(-50%); pointer-events: none; }
+.our-expansion__map-stage { position: absolute; z-index: 8; inset: 0; opacity: 0; pointer-events: none; }
+.our-expansion__map-art { position: absolute; top: 4%; left: 50%; width: min(1080px, 78vw); height: 80%; transform: translateX(-50%); }
+.our-expansion__map-art img { width: 100%; height: 100%; object-fit: contain; opacity: .32; filter: grayscale(1); }
+.our-expansion__office-pin { position: absolute; display: grid; width: 76px; height: 76px; padding: 0; place-items: center; border: 0; background: transparent; cursor: pointer; transform: translate(-50%, -50%); }
+.our-expansion__office-pin i { position: relative; z-index: 1; width: 11px; height: 11px; border: 2px solid #fff; border-radius: 50%; background: $red; box-shadow: 0 0 0 1px rgba(237, 17, 17, .24); transition: transform .25s ease; }
+.our-expansion__office-pin b { position: absolute; width: 1px; height: 1px; background: rgba(237, 17, 17, .18); clip-path: polygon(8% 30%, 38% 4%, 78% 12%, 100% 43%, 85% 84%, 54% 100%, 19% 82%, 0 53%); opacity: 0; transition: width .35s cubic-bezier(.22, 1, .36, 1), height .35s cubic-bezier(.22, 1, .36, 1), opacity .2s ease; }
+.our-expansion__office-pin:hover b, .our-expansion__office-pin:focus-visible b, .our-expansion__office-pin.is-active b { width: 118px; height: 88px; opacity: 1; }
+.our-expansion__office-pin:nth-of-type(2) b { clip-path: polygon(13% 31%, 35% 2%, 77% 11%, 100% 38%, 86% 74%, 67% 96%, 28% 100%, 0 67%, 2% 45%); }
+.our-expansion__office-pin:nth-of-type(3) b { clip-path: polygon(24% 0, 72% 7%, 100% 38%, 91% 82%, 62% 100%, 19% 89%, 0 50%); }
+.our-expansion__office-pin:hover i, .our-expansion__office-pin:focus-visible i, .our-expansion__office-pin.is-active i { transform: scale(1.35); }
+.our-expansion__office-pin:focus-visible { outline: 2px solid $red; outline-offset: 2px; border-radius: 50%; }
+.our-expansion__office-card { position: absolute; z-index: 2; top: 45%; left: max(8vw, calc(50% - 490px)); width: 255px; padding: 2rem; border: 1px solid #dedede; border-radius: 8px; background: rgba(255, 255, 255, .94); box-shadow: 0 16px 36px rgba(40, 40, 40, .08); }
+.our-expansion__office-card h3 { margin: 0 0 1rem; font-size: 1.8rem; font-weight: 400; }
+.our-expansion__office-card p { margin: 0; font-size: .84rem; }
+.our-expansion__cursor { display: none; }
 
-.expansion {
-  position: relative;
-  background: $expansion-bg;
-
-  &__viewport {
-    position: relative;
-    height: 100vh;
-    overflow: hidden;
-  }
-
-  // ---------- headline zone: fixed at top, never touched by photos ----------
-  &__intro {
-    position: absolute;
-    top: 12%;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding: 0 5vw;
-    z-index: 4;
-  }
-
-  &__eyebrow {
-    display: block;
-    font-size: clamp(0.75rem, 1vw, 0.9rem);
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: $expansion-grey;
-    margin-bottom: clamp(1rem, 2.5vh, 1.75rem);
-  }
-
-  &__headline {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    font-size: clamp(2.5rem, 5vw, 5.1rem);
-    line-height: 1.12;
-    font-weight: 500;
-    color: $expansion-charcoal;
-  }
-
-  &__headline-line {
-    display: block;
-  }
-
-  &__highlight {
-    color: $expansion-red;
-  }
-
-  // ---------- photo track zone: strictly lower half ----------
-  &__photo-viewport {
-    position: absolute;
-    bottom: 8%;
-    left: 0;
-    width: 100%;
-    height: 42%;
-    overflow: hidden;
-    z-index: 2;
-  }
-
-  &__photo-track {
-    display: flex;
-    align-items: center;
-    gap: clamp(2rem, 3.5vw, 4rem);
-    width: max-content;
-    height: 100%;
-    padding: 0 8vw;
-  }
-
-  &__photo {
-    flex: 0 0 auto;
-    width: clamp(150px, 13vw, 220px);
-    text-align: center;
-    transform: rotate(var(--rotate, 0deg));
-  }
-
-  &__photo-frame {
-    background: #fff;
-    padding: 8px 8px 10px;
-    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
-
-    img {
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      object-fit: cover;
-      display: block;
-    }
-
-    &--empty {
-      // clean fallback when an image file is missing — no broken icon
-      aspect-ratio: 3 / 4;
-      background: linear-gradient(135deg, #eee, #e2e2e2);
-    }
-  }
-
-  &__photo-caption {
-    display: block;
-    margin-top: 0.6rem;
-    font-size: 0.8rem;
-    color: $expansion-grey;
-    font-weight: 400;
-  }
-
-  // ---------- international paragraph (own space, replaces headline) ----------
-  &__international {
-    position: absolute;
-    top: 24%;
-    left: 50%;
-    transform: translateX(-50%);
-    max-width: 620px;
-    text-align: center;
-    font-size: clamp(1rem, 1.5vw, 1.3rem);
-    line-height: 1.6;
-    color: $expansion-charcoal;
-    padding: 0 5vw;
-    z-index: 3;
-  }
-
-  // ---------- europe map: invisible until its own stage ----------
-  &__map {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 1;
-    pointer-events: none;
-  }
-
-  &__map-img {
-    width: min(70vw, 900px);
-    max-height: 80vh;
-    object-fit: contain;
-    filter: grayscale(1);
-    // no default opacity here — GSAP sets it to 0 on mount and animates in
-  }
-
-  &__marker {
-    position: absolute;
-    transform: translate(-50%, -50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  &__marker-dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: $expansion-red;
-    display: block;
-  }
-
-  &__marker-pulse {
-    position: absolute;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: $expansion-red;
-    opacity: 0.6;
-  }
-
-  &__marker-label {
-    margin-top: 0.4rem;
-    font-size: 0.65rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: $expansion-charcoal;
-    white-space: nowrap;
-  }
-
-  // ---------- final team statement ----------
-  &__team {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    max-width: 700px;
-    text-align: center;
-    font-size: clamp(1.1rem, 2vw, 1.7rem);
-    line-height: 1.5;
-    color: $expansion-charcoal;
-    padding: 0 5vw;
-    z-index: 3;
-  }
-
-  @media (max-width: 1024px) {
-    &__map-img { width: 85vw; }
-    &__photo { width: clamp(120px, 18vw, 170px); }
-  }
-
-  @media (max-width: 640px) {
-    &__headline { font-size: clamp(1.8rem, 8vw, 2.4rem); }
-    &__photo-viewport { height: 34%; }
-    &__photo { width: clamp(110px, 34vw, 150px); }
-    &__map-img { width: 95vw; }
-  }
+@media (max-width: 700px) {
+  .our-expansion, .our-expansion__sticky { height: 100svh; }
+  .our-expansion__orbit { cursor: auto; }
+  .our-expansion__intro { top: 4%; width: 92vw; }
+  .our-expansion__intro h2 { font-size: clamp(2.5rem, 10vw, 4rem); }
+  .our-expansion__next { top: 42%; left: 7vw; width: 30px; height: 30px; }
+  .our-expansion__card { width: clamp(98px, 25vw, 140px); }
+  .our-expansion__card img { aspect-ratio: 1; }
+  .our-expansion__map-art { width: 118vw; }
+  .our-expansion__office-card { top: 65%; left: 50%; transform: translateX(-50%); }
 }

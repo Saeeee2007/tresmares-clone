@@ -1,13 +1,3 @@
-import StrategyPage from "./StrategyPage";
+import Lending from "./Lending";
 
-const DirectLending = () => {
-  return (
-    <StrategyPage
-      title="Direct Lending"
-      image="/Images/strategies/direct-lending.webp"
-      description="Tailored financing that can combine senior and mezzanine debt, with flexible structures designed to support acquisitions, refinancing and growth."
-    />
-  );
-};
-
-export default DirectLending;
+export default Lending;

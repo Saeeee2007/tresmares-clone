@@ -1,308 +1,125 @@
-import { useEffect, useRef } from "react";
-import { useNavigate } from "react-router-dom";
-import gsap from "gsap";
+import { useState } from 'react';
+import './StrategyPage.scss';
 
-import Navbar from "../../components/Navbar/Navbar";
+const STRATEGY_DATA = [
+  {
+    id: '01',
+    number: '01',
+    navText: 'Direct Lending',
+    titleLine1: 'DIRECT',
+    titleLine2: 'LENDING',
+    image: '/images/strategy-1.jpg',
+    description:
+      'Providing tailored debt financing solutions to mid-market companies across Southern Europe.',
+    metrics: [
+      { label: 'TARGET AUM', value: '€500M' },
+      { label: 'DEAL SIZE', value: '€15M-50M' },
+      { label: 'HORIZON', value: '5-7 YRS' },
+      { label: 'REGION', value: 'SOUTHERN EU' },
+    ],
+  },
+  {
+    id: '02',
+    number: '02',
+    navText: 'Fund of Funds',
+    titleLine1: 'FUND OF',
+    titleLine2: 'FUNDS',
+    image: '/images/strategy-2.jpg',
+    description:
+      'Investing in top-tier private equity and private credit managers with proven track records.',
+    metrics: [
+      { label: 'TARGET AUM', value: '€300M' },
+      { label: 'COMMITMENT', value: '€10M-30M' },
+      { label: 'HORIZON', value: '8-10 YRS' },
+      { label: 'FOCUS', value: 'PRIMARY & SEC' },
+    ],
+  },
+  {
+    id: '03',
+    number: '03',
+    navText: 'Flexible Finance',
+    titleLine1: 'FLEXIBLE',
+    titleLine2: 'FINANCE',
+    image: '/images/strategy-3.jpg',
+    description:
+      'Hybrid capital structures designed for complex situations requiring bespoke capital solutions.',
+    metrics: [
+      { label: 'TARGET AUM', value: '€200M' },
+      { label: 'DEAL SIZE', value: '€10M-40M' },
+      { label: 'HORIZON', value: '3-5 YRS' },
+      { label: 'STRUCTURE', value: 'HYBRID' },
+    ],
+  },
+];
 
-import strategyData from "../../components/StrategySection/strategyData";
+export default function StrategySection() {
+  const [activeIndex, setActiveIndex] = useState(0);
 
-import "./StrategyPage.scss";
-
-const StrategyPage = ({
-  title,
-  image,
-  description,
-}) => {
-  const pageRef = useRef(null);
-  const navigate = useNavigate();
-
-  const currentStrategy = strategyData.find(
-    (strategy) =>
-      strategy.nav === title
-  );
-
-  const goToStrategy = (strategy) => {
-    if (
-      !strategy ||
-      strategy.nav === title
-    ) {
-      return;
-    }
-
-    const transition =
-      document.querySelector(
-        ".strategy-route-transition"
-      );
-
-    if (!transition) {
-      navigate(
-        `/strategies/${strategy.id}`
-      );
-
-      return;
-    }
-
-    const tl = gsap.timeline({
-      onComplete: () => {
-        navigate(
-          `/strategies/${strategy.id}`
-        );
-      },
-    });
-
-    tl.set(transition, {
-      scaleX: 0,
-      opacity: 1,
-    });
-
-    tl.to(transition, {
-      scaleX: 1,
-      duration: 0.65,
-      ease: "power4.inOut",
-    });
-
-    tl.to(
-      ".strategy-page-main-content",
-      {
-        y: -30,
-        opacity: 0,
-        duration: 0.35,
-        ease: "power2.in",
-      },
-      "-=0.35"
-    );
-  };
-
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-
-      const tl = gsap.timeline();
-
-      tl.fromTo(
-        ".strategy-page-image-wrapper",
-        {
-          clipPath:
-            "inset(100% 0 0 0)",
-        },
-        {
-          clipPath:
-            "inset(0% 0 0 0)",
-          duration: 1.1,
-          ease: "power4.inOut",
-        }
-      );
-
-      tl.fromTo(
-        ".strategy-page-image",
-        {
-          scale: 1.12,
-        },
-        {
-          scale: 1,
-          duration: 1.2,
-          ease: "power3.out",
-        },
-        "-=0.8"
-      );
-
-      tl.fromTo(
-        ".strategy-page-title",
-        {
-          y: 100,
-          opacity: 0,
-        },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.8,
-          ease: "power4.out",
-        },
-        "-=0.55"
-      );
-
-      tl.fromTo(
-        ".strategy-page-description",
-        {
-          y: 35,
-          opacity: 0,
-        },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.55,
-          ease: "power3.out",
-        },
-        "-=0.45"
-      );
-
-      tl.fromTo(
-        ".strategy-page-metric",
-        {
-          y: 25,
-          opacity: 0,
-        },
-        {
-          y: 0,
-          opacity: 1,
-          stagger: 0.06,
-          duration: 0.45,
-          ease: "power2.out",
-        },
-        "-=0.3"
-      );
-
-      tl.fromTo(
-        ".strategy-page-red-shape",
-        {
-          scaleX: 0,
-        },
-        {
-          scaleX: 1,
-          duration: 0.7,
-          ease: "power4.inOut",
-        },
-        "-=0.9"
-      );
-
-    }, pageRef);
-
-    return () => ctx.revert();
-
-  }, []);
-
+  const activeData = STRATEGY_DATA[activeIndex];
 
   return (
-    <div
-      ref={pageRef}
-      className="strategy-page"
-    >
-
-      <Navbar />
-
-      {/* ============================================
-          ROUTE TRANSITION
-      ============================================ */}
-
-      <div className="strategy-route-transition" />
-
-
-      {/* ============================================
-          STRATEGY NAVIGATION
-      ============================================ */}
-
-      <nav className="strategy-page-navigation">
-
-        {strategyData.map(
-          (strategy, index) => (
+    <section className="strategy-section">
+      <div className="strategy-stage">
+        {/* Navigation */}
+        <nav className="strategy-navigation" aria-label="Strategy Navigation">
+          {STRATEGY_DATA.map((item, index) => (
             <button
-              key={strategy.id}
+              key={item.id}
               type="button"
-              className={`strategy-page-nav-item ${
-                strategy.nav === title
-                  ? "active"
-                  : ""
-              }`}
-              onClick={() =>
-                goToStrategy(
-                  strategy
-                )
-              }
+              className={`strategy-nav-item ${index === activeIndex ? 'active' : ''}`}
+              onClick={() => setActiveIndex(index)}
             >
-
-              <span>
-                0{index + 1}
-              </span>
-
-              <strong>
-                {strategy.nav}
-              </strong>
-
+              <span className="strategy-nav-number">{item.number}</span>
+              <span className="strategy-nav-text">{item.navText}</span>
             </button>
-          )
-        )}
+          ))}
+        </nav>
 
-      </nav>
+        {/* Dynamic Panel Content */}
+        <div className="strategy-panels">
+          <div className="strategy-panel active">
+            {/* Visual & Media */}
+            <div className="strategy-visual">
+              <img
+                src={activeData.image}
+                alt={activeData.navText}
+                className="strategy-image"
+              />
+            </div>
 
+            {/* Title Overlay */}
+            <h2 className="strategy-title">
+              <span className="strategy-title-line">{activeData.titleLine1}</span>
+              <span className="strategy-title-line">{activeData.titleLine2}</span>
+            </h2>
 
-      {/* ============================================
-          MAIN
-      ============================================ */}
-
-      <main className="strategy-page-main">
-
-        <div className="strategy-page-main-content">
-
-          {/* IMAGE */}
-
-          <div className="strategy-page-image-wrapper">
-
-            <img
-              src={image}
-              alt={title}
-              className="strategy-page-image"
-            />
-
-            <div className="strategy-page-red-shape" />
-
-          </div>
-
-
-          {/* TEXT */}
-
-          <div className="strategy-page-text">
-
-            <span className="strategy-page-label">
-              FINANCIAL SOLUTIONS
-            </span>
-
-            <h1 className="strategy-page-title">
-              {title}
-            </h1>
-
-            <p className="strategy-page-description">
-              {description}
-            </p>
-
-
-            {/* METRICS */}
-
-            {currentStrategy && (
-              <div className="strategy-page-metrics">
-
-                {currentStrategy.metrics.map(
-                  (
-                    metric,
-                    index
-                  ) => (
-                    <div
-                      className="strategy-page-metric"
-                      key={index}
-                    >
-
-                      <span>
-                        {metric.label}
-                      </span>
-
-                      <strong>
-                        {metric.value}
-                      </strong>
-
-                    </div>
-                  )
-                )}
-
+            {/* Information & Metrics */}
+            <div className="strategy-information">
+              <p className="strategy-description">{activeData.description}</p>
+              <div className="strategy-metrics">
+                {activeData.metrics.map((metric, idx) => (
+                  <div key={idx} className="strategy-metric">
+                    <span className="strategy-metric-label">{metric.label}</span>
+                    <span className="strategy-metric-value">{metric.value}</span>
+                  </div>
+                ))}
               </div>
-            )}
-
+            </div>
           </div>
-
         </div>
 
-      </main>
+        {/* Counter */}
+        <div className="strategy-counter">
+          <span className="strategy-current">0{activeIndex + 1}</span>
+          <span className="strategy-counter-line" />
+          <span>0{STRATEGY_DATA.length}</span>
+        </div>
 
-    </div>
+        {/* Action Button */}
+        <button type="button" className="strategy-open" aria-label="Open details">
+          <span>↗</span>
+        </button>
+      </div>
+    </section>
   );
-};
-
-export default StrategyPage;
+}

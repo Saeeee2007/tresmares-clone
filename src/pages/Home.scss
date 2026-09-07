@@ -3,8 +3,6 @@
 
   width: 100%;
 
-  overflow: clip;
-
   background: #fff;
 }
 
@@ -19,34 +17,22 @@
   z-index: 1;
 }
 
-.home .about {
+.home .financial-solutions {
   position: relative;
 
   z-index: 2;
 }
 
-.home .about-stats {
+.home .strategy-section {
   position: relative;
 
   z-index: 3;
 }
 
-.home .financial-solutions {
-  position: relative;
-
-  z-index: 4;
-}
-
-.home .strategy-section {
-  position: relative;
-
-  z-index: 5;
-}
-
 .home .our-expansion {
   position: relative;
 
-  z-index: 6;
+  z-index: 4;
 }
 
 
@@ -58,4 +44,16 @@
   .home {
     overflow-x: hidden;
   }
+}
+
+.home .about-stats {
+  position: relative;
+  z-index: 2;
+}
+
+html { scroll-behavior: smooth; }
+
+.home .team-and-footer {
+  position: relative;
+  z-index: 5;
 }

@@ -1,11 +1,13 @@
 const strategyData = [
   {
     id: "private-equity",
-    nav: "Private Equity",
-    title: ["Private", "Equity"],
+    navText: "Private Equity",
+    titleLine1: "Private",
+    titleLine2: "Equity",
     image: "/Images/strategies/private-equity.webp",
     ornament: "private-equity",
-    description: "Minority stakes in SMEs, with the aim of becoming strategic capital to support professionalization and accelerate growth.",
+    description:
+      "Minority stakes in SMEs, with the aim of becoming strategic capital to support professionalization and accelerate growth.",
     metrics: [
       { label: "AuMs", value: "€550m+" },
       { label: "EBITDA", value: "€1m ⟷ €25m" },
@@ -15,11 +17,13 @@ const strategyData = [
   },
   {
     id: "direct-lending",
-    nav: "Direct Lending",
-    title: ["Direct", "Lending"],
+    navText: "Direct Lending",
+    titleLine1: "Direct",
+    titleLine2: "Lending",
     image: "/Images/strategies/direct-lending.webp",
     ornament: "direct-lending",
-    description: "Tailored financing that can combine amortizable tranches and bullet tranches to finance acquisitions, capex, M&A, dividends, and more.",
+    description:
+      "Tailored financing that can combine amortizable tranches (TLA) and non-amortizable tranches to maturity / bullet (TLB) to finance different uses (acquisitions, capex, M&A, dividends, etc.)",
     metrics: [
       { label: "AuMs", value: "€2.3bn+" },
       { label: "EBITDA", value: "€2m ⟷ €25m" },
@@ -29,29 +33,33 @@ const strategyData = [
   },
   {
     id: "fund-of-funds",
-    nav: "Fund of Funds",
-    title: ["Fund of", "Funds"],
+    navText: "Fund of Funds",
+    titleLine1: "Fund of",
+    titleLine2: "Funds",
     image: "/Images/strategies/fundOfFunds.webp",
     ornament: "fund-of-funds",
-    description: "Investment in leading Buyout or Growth funds, supporting proven strategies and managers with consistent top-quartile performance.",
+    description:
+      "We invest in leading Buyout and Growth strategies through a selective portfolio of private equity funds, focusing on supporting experienced strategies and managers with consistent top-quartile performance.",
     metrics: [
       { label: "AuMs", value: "€600m" },
-      { label: "Target segment", value: "Retail" },
+      { label: "Target Segment", value: "Retail" },
       { label: "Strategy", value: "FoF PE & Secondaries" },
       { label: "Employees", value: "+5" },
     ],
   },
   {
     id: "fund-financing",
-    nav: "Fund Financing",
-    title: ["Fund", "Financing"],
+    navText: "Fund Financing",
+    titleLine1: "Fund",
+    titleLine2: "Financing",
     image: "/Images/strategies/fund-financing.webp",
     ornament: "fund-financing",
-    description: "Tailored capital solutions for private equity sponsors and managers, enhancing fund liquidity and operational flexibility.",
+    description:
+      "Tailored financing to meet the liquidity needs of private equity managers and provide operational flexibility.",
     metrics: [
       { label: "AuMs", value: "€150m" },
-      { label: "Transactions", value: "+15" },
       { label: "Ticket", value: "€5m ⟷ €50m" },
+      { label: "Transactions", value: "+15" },
       { label: "Employees", value: "2" },
     ],
   },

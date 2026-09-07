@@ -1,13 +1,9 @@
-import StrategyPage from "./StrategyPage";
+import Navbar from "../../components/Navbar/Navbar";
+import SiteContact from "../../components/Contact/Contact";
+import "./FundFinancing.scss";
 
-const FundFinancing = () => {
-  return (
-    <StrategyPage
-      title="Fund Financing"
-      image="/Images/strategies/fund-financing.webp"
-      description="Tailored financing to help private equity funds manage liquidity needs and optimise their operations."
-    />
-  );
-};
+const stats = [["Launch", "2021"], ["AUMs", "c. €200M"], ["Structure", "Evergreen Capital"], ["Transactions", "+15"], ["Ticket", "€5-50M"], ["Employees", "+2"]];
+const solutions = [["NAV Financing", "Liquidity solutions for portfolio expansion and add-on acquisitions.", "Based on a percentage of a fund’s NAV; supports growth initiatives."], ["Subscription Line Facilities", "Financing to advance capital calls from investors (LPs).", "Enables timely investment execution and operational efficiency."], ["GP Financing", "Capital solutions for General Partners to meet fund commitments.", "Supports GP teams in deploying new fund strategies."], ["Bridge-to-Syndication Loans", "Flexible HoldCo/SPV financing for sponsors.", "Provides additional time for equity syndication; ensures certainty of funds."], ["Continuation Vehicle Leverage", "Structured financing for asset transition into continuation vehicles.", "Preserves value and maintains alignment with investors."]];
+const images = ["https://www.tresmarescapital.com/wp-content/uploads/2025/10/01fund-financing-solution.jpg", "https://www.tresmarescapital.com/wp-content/uploads/2025/11/fund_financing_gallery_03.jpg", "https://www.tresmarescapital.com/wp-content/uploads/2025/11/fund_financing_gallery_02.jpg", "https://www.tresmarescapital.com/wp-content/uploads/2025/10/04fund-financing-solution.jpg"];
 
-export default FundFinancing;
+export default function FundFinancing() { return <main className="fund-financing-page"><Navbar /><section className="ff-hero"><i className="ff-hero__shape ff-hero__shape--top" /><i className="ff-hero__shape ff-hero__shape--bottom" /><h1>Fund<br /><span>Financing</span></h1><p>We support private equity sponsors and managers with customized financial solutions, tailored to the evolving needs of institutional investors and fund structures.</p><dl>{stats.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></section><section className="ff-intro"><img className="ff-intro__image ff-intro__image--small" src={images[0]} alt="" /><img className="ff-intro__image ff-intro__image--right" src={images[1]} alt="" /><h2>Financing to meet the liquidity needs of private equity managers</h2><p>Financing solutions are based on a detailed analysis of outstanding investor commitments (Bridge-to-Equity) or the vehicle’s investment portfolio (NAV Financing).</p></section><section className="ff-gallery"><img src={images[2]} alt="" /><img src={images[3]} alt="" /></section><section className="ff-overview"><p>Our flexible financing solutions are designed to optimize capital deployment and support strategic fund operations.</p><h2>Fund<br />Overview</h2><div className="ff-overview__table"><div className="ff-overview__head"><span>Structure</span><span>Target</span><span>Features</span></div>{solutions.map(([name, target, features]) => <article key={name}><h3>{name}</h3><p>{target}</p><p>{features}</p></article>)}</div></section><section className="ff-other"><p>Other Solutions</p><h2>Private Equity</h2><div><a href="/financial-solutions/private-equity">Private Equity <span>↗</span></a><a href="/financial-solutions/direct-lending">Direct Lending <span>↗</span></a><a href="/financial-solutions/fund-of-funds">Fund of Funds <span>↗</span></a></div></section><SiteContact /></main>; }

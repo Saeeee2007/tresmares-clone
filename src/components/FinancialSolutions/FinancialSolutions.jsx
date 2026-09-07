@@ -9,7 +9,7 @@ const text = [
 
 const FinancialSolutions = () => {
   const sectionRef = useRef(null);
-  const [started, setStarted] = useState(false);
+  const [hasRevealed, setHasRevealed] = useState(false);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -18,11 +18,10 @@ const FinancialSolutions = () => {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setStarted(true);
-        } else {
-          setStarted(false);
-        }
+        if (!entry.isIntersecting) return;
+
+        setHasRevealed(true);
+        observer.unobserve(entry.target);
       },
       {
         threshold: 0.35,
@@ -37,51 +36,56 @@ const FinancialSolutions = () => {
   return (
     <section
       ref={sectionRef}
-      className={`financial-solutions ${
-        started ? "is-active" : ""
-      }`}
+      id="financial-solutions"
+      className={`financial-solutions ${hasRevealed ? "is-active" : ""}`}
+      aria-labelledby="financial-solutions-title"
     >
       <div className="financial-solutions__inner">
 
-        <div className="financial-solutions__label">
+        <p className="financial-solutions__label">
           Financial solutions
-        </div>
+        </p>
 
-        <div className="financial-solutions__heading">
+        <h2 id="financial-solutions-title" className="financial-solutions__heading">
           {text.map((line, lineIndex) => (
-            <div
-              className="financial-line"
-              key={lineIndex}
-            >
-              {line.split("").map((letter, letterIndex) => {
+            <span className="financial-line" key={lineIndex}>
+              {line.split(" ").map((word, wordIndex) => {
                 const totalPreviousLetters = text
                   .slice(0, lineIndex)
                   .reduce(
                     (total, previousLine) =>
-                      total + previousLine.length,
+                      total + previousLine.replaceAll(" ", "").length,
                     0
                   );
 
-                const characterIndex =
-                  totalPreviousLetters + letterIndex;
-
                 return (
-                  <span
-                    key={letterIndex}
-                    className="financial-letter"
-                    style={{
-                      transitionDelay: `${
-                        characterIndex * 0.018
-                      }s`,
-                    }}
-                  >
-                    {letter === " " ? "\u00A0" : letter}
-                  </span>
+                  <React.Fragment key={`${word}-${wordIndex}`}>
+                    <span className="financial-word">
+                      {word.split("").map((letter, letterIndex) => {
+                        const previousWords = line
+                          .split(" ")
+                          .slice(0, wordIndex)
+                          .join("").length;
+                        const characterIndex = totalPreviousLetters + previousWords + letterIndex;
+
+                        return (
+                          <span
+                            key={letterIndex}
+                            className="financial-letter"
+                            style={{ transitionDelay: `${characterIndex * 0.018}s` }}
+                          >
+                            {letter}
+                          </span>
+                        );
+                      })}
+                    </span>
+                    {wordIndex < line.split(" ").length - 1 && " "}
+                  </React.Fragment>
                 );
               })}
-            </div>
+            </span>
           ))}
-        </div>
+        </h2>
 
       </div>
     </section>

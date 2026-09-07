@@ -1,0 +1,44 @@
+.team-and-footer { position: relative; min-height: 100vh; overflow: hidden; padding-top: 14vh; background: #f5f5f5; color: #292929; }
+.team-and-footer h2 { margin: 0; text-align: center; font-size: clamp(2.5rem, 4.15vw, 5rem); font-weight: 400; letter-spacing: -.075em; line-height: .99; }
+.team-and-footer__dot { position: absolute; top: 10vh; left: 64.5%; width: 8px; height: 8px; border-radius: 50%; background: #ec1010; }
+
+.team-and-footer__people { position: relative; height: min(72vh, 780px); min-height: 560px; margin-top: 5vh; overflow: hidden; cursor: none; user-select: none; touch-action: pan-y; }
+.team-and-footer__person { position: absolute; width: calc((100vw - 13vw) / 4); height: clamp(360px, 33vw, 540px); overflow: hidden; background: #e5e5e5; will-change: left, top, opacity; }
+.team-and-footer__person a { display: block; height: 100%; }
+.team-and-footer__person img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; filter: grayscale(1); transition: transform .45s ease, filter .3s ease; }
+.team-and-footer__person:hover img { transform: scale(1.035); filter: grayscale(1) contrast(1.06); }
+.team-and-footer__member-copy { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem; background: rgba(255, 255, 255, .72); text-align: center; pointer-events: none; opacity: 0; transition: opacity .22s ease; }
+.team-and-footer__person:hover .team-and-footer__member-copy { opacity: 1; }
+.team-and-footer__member-copy h3 { margin: 0 0 .7rem; font-size: clamp(1.35rem, 2vw, 2.1rem); font-weight: 400; letter-spacing: -.075em; line-height: .95; }
+.team-and-footer__member-copy p { margin: 0; font-size: clamp(.88rem, 1.2vw, 1.1rem); letter-spacing: -.04em; }
+.team-and-footer__drag { position: absolute; z-index: 5; top: 0; left: 0; display: grid; width: 102px; height: 102px; place-items: center; border-radius: 50%; background: #ed1111; color: #fff; font-size: .7rem; font-weight: 700; pointer-events: none; transform: translate(-50%, -50%); opacity: 0; transition: opacity .18s; }
+.team-and-footer__people:hover .team-and-footer__drag { opacity: 1; }
+
+.team-and-footer__footer { position: relative; min-height: 100vh; overflow: hidden; padding-top: 14vh; }
+.team-and-footer__dot--footer { top: 48%; right: 0; left: auto; }
+.team-and-footer__contact a { display: block; width: max-content; margin: 4.5rem auto 0; color: #1f1f1f; font-size: 1.05rem; text-underline-offset: 7px; }
+.team-and-footer__spaces { display: flex; justify-content: space-between; align-items: end; margin-top: 16vh; transform: translateX(-4vw); }
+.team-and-footer__spaces img { width: 10.2vw; height: 12.5vw; object-fit: cover; filter: grayscale(1); opacity: .75; }
+.team-and-footer__social { display: flex; justify-content: center; gap: 4rem; margin: 8vh 0 15vh; }
+.team-and-footer__social a { display: grid; width: 48px; height: 48px; place-items: center; border: 1px solid #d5d5d5; color: #262626; text-decoration: none; font-weight: 600; }
+.team-and-footer__legal { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #d5d5d5; padding: 3rem 5vw; font-size: .75rem; }
+.team-and-footer__legal nav { display: flex; gap: 3.5rem; }
+.team-and-footer__legal a { color: #252525; text-decoration: none; }
+.team-and-footer__legal span { color: #aaa; }
+
+@media (max-width: 700px) {
+  .team-and-footer { padding-top: 12vh; }
+  .team-and-footer h2 { font-size: clamp(2.4rem, 10vw, 3.8rem); }
+  .team-and-footer__team h2 br { display: none; }
+  .team-and-footer__dot { top: 7vh; left: 80%; }
+  .team-and-footer__people { height: 540px; min-height: 0; margin-top: 4vh; cursor: auto; }
+  .team-and-footer__person { width: 34vw; height: 47vw; min-height: 185px; }
+  .team-and-footer__drag { display: none; }
+  .team-and-footer__footer { padding-top: 12vh; }
+  .team-and-footer__contact h2 br { display: none; }
+  .team-and-footer__spaces { gap: 2rem; margin-top: 12vh; overflow: hidden; }
+  .team-and-footer__spaces img { width: 29vw; height: 36vw; flex: 0 0 auto; }
+  .team-and-footer__social { margin-bottom: 10vh; }
+  .team-and-footer__legal { flex-direction: column; align-items: flex-start; gap: 2rem; }
+  .team-and-footer__legal nav { flex-wrap: wrap; gap: 1rem 1.6rem; }
+}

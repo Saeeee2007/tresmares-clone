@@ -1,0 +1,82 @@
+.navbar { z-index: 100; }
+
+.navbar-solutions { align-self: stretch; }
+
+.navbar-solutions__trigger {
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  letter-spacing: -.045em;
+}
+
+.navbar-solutions__trigger span { display: inline-block; margin-left: 2px; font-size: 18px; transition: transform .25s ease; }
+
+.navbar-solutions__panel {
+  position: fixed;
+  z-index: 101;
+  top: 98px;
+  right: 0;
+  left: 0;
+  visibility: hidden;
+  padding: 6px 5px;
+  background: #f8f8f7;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity .22s ease, transform .22s ease, visibility .22s;
+}
+
+.navbar-solutions__panel::after {
+  position: fixed;
+  z-index: -1;
+  top: 100%;
+  right: 0;
+  bottom: -100vh;
+  left: 0;
+  content: "";
+  background: rgba(25, 25, 25, .76);
+}
+
+.navbar-solutions:hover .navbar-solutions__panel,
+.navbar-solutions:focus-within .navbar-solutions__panel { visibility: visible; opacity: 1; transform: translateY(0); }
+.navbar-solutions:hover .navbar-solutions__trigger,
+.navbar-solutions:focus-within .navbar-solutions__trigger { border-bottom: 2px solid currentColor; }
+.navbar-solutions:hover .navbar-solutions__trigger span,
+.navbar-solutions:focus-within .navbar-solutions__trigger span { transform: rotate(180deg); }
+
+.navbar-solutions__cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+
+.navbar-solution {
+  display: flex;
+  min-height: 368px;
+  align-items: center;
+  justify-content: center;
+  gap: 27px;
+  flex-direction: column;
+  border-radius: 8px;
+  background: #e4e4e4;
+  color: #282828;
+  font-size: 25px !important;
+  letter-spacing: -.06em;
+  text-decoration: none;
+  transition: background .2s ease, color .2s ease;
+}
+
+.navbar-solution:hover { background: #dadada; color: #e30d15; opacity: 1 !important; }
+.navbar-solution__icon { position: relative; display: block; width: 128px; height: 128px; color: #282828; }
+.navbar-solution__icon::before, .navbar-solution__icon::after { position: absolute; content: ""; background: currentColor; }
+
+.navbar-solution__icon--private-equity::before { inset: 0 13px 68px 0; clip-path: polygon(0 0, 50% 0, 100% 34%, 100% 100%, 50% 100%, 0 66%); }
+.navbar-solution__icon--private-equity::after { inset: 68px 13px 0 0; clip-path: polygon(0 0, 50% 0, 100% 34%, 100% 100%, 50% 100%, 0 66%); }
+.navbar-solution__icon--direct-lending { background: linear-gradient(135deg, transparent 0 27%, currentColor 27% 50%, transparent 50% 77%, currentColor 77%); }
+.navbar-solution__icon--direct-lending::before { inset: 0 0 0 50%; background: linear-gradient(135deg, currentColor 0 25%, transparent 25% 50%, currentColor 50% 75%, transparent 75%); }
+.navbar-solution__icon--direct-lending::after { inset: 50% 50% 0 0; background: #e4e4e4; }
+.navbar-solution__icon--fund-of-funds::before { inset: 0; border-radius: 50% 50% 0 0; }
+.navbar-solution__icon--fund-of-funds::after { right: 0; bottom: 0; left: 0; height: 50%; border-radius: 50% 50% 0 0; }
+.navbar-solution__icon--fund-financing::before { inset: 0 0 68px; clip-path: polygon(50% 0, 100% 20%, 100% 100%, 0 100%, 0 20%); }
+.navbar-solution__icon--fund-financing::after { right: 0; bottom: 0; left: 0; height: 60px; clip-path: polygon(50% 0, 100% 34%, 100% 100%, 0 100%, 0 34%); }
+
+@media (max-width: 760px) { .navbar-solutions { display: none; } }

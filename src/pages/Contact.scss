@@ -1,0 +1,261 @@
+.contact-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  background: #f2f2f0;
+  margin-top: var(--navbar-height, 80px);
+  min-height: 620px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica,
+    Arial, sans-serif;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 56px 48px;
+
+    @media (max-width: 900px) {
+      padding: 40px 24px;
+    }
+  }
+
+  &__heading {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-weight: 400;
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    color: #262626;
+  }
+
+  &__offices {
+    margin-top: 28px;
+
+    @media (max-width: 900px) {
+      margin-top: 20px;
+    }
+  }
+
+  &__offices-headers {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(140px, 220px));
+    column-gap: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #d9d9d9;
+
+    @media (max-width: 560px) {
+      grid-template-columns: 1fr;
+      row-gap: 8px;
+    }
+
+    h3 {
+      margin: 0;
+      font-weight: 400;
+      font-size: 19px;
+      color: #262626;
+    }
+  }
+
+  &__offices-details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(140px, 220px));
+    column-gap: 32px;
+    margin-top: 20px;
+
+    @media (max-width: 560px) {
+      grid-template-columns: 1fr;
+      row-gap: 24px;
+    }
+  }
+
+  &__office {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__address {
+    margin: 0 0 10px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #4a4a4a;
+  }
+
+  &__email {
+    display: block;
+    font-size: 13px;
+    color: #3c7a5e;
+    text-decoration: none;
+    margin-bottom: 6px;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__phone {
+    display: block;
+    font-size: 13px;
+    color: #262626;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__images {
+    position: relative;
+    margin-top: 32px;
+    min-height: 620px;
+    overflow: hidden;
+
+    @media (max-width: 900px) {
+      margin-top: 24px;
+      min-height: 440px;
+    }
+  }
+
+  &__image {
+    position: absolute;
+    inset: 0 3%;
+    background-color: #b0b0ac;
+    background-size: cover;
+    background-position: center;
+    filter: grayscale(100%);
+  }
+
+  /* The two cut-outs use identical bounds and background positioning so the
+     office photo remains continuous across the diagonal composition. */
+  &__image--top {
+    clip-path: polygon(0 0, 100% 0, 100% 52%, 51% 52%, 0 27%);
+  }
+
+  &__image--bottom {
+    clip-path: polygon(0 52%, 51% 52%, 100% 77%, 100% 100%, 51% 100%, 0 76%);
+  }
+}
+
+.contact-cta {
+  position: relative;
+  background: #262626;
+  padding: 80px 24px 100px;
+  text-align: center;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica,
+    Arial, sans-serif;
+
+  &__heading {
+    margin: 0 auto 28px;
+    max-width: 900px;
+    font-weight: 500;
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.2;
+    color: #ffffff;
+
+    span {
+      opacity: 0;
+    }
+  }
+
+  &__contact-link {
+    display: inline-block;
+    font-size: 14px;
+    color: #ffffff;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    margin-bottom: 90px;
+  }
+
+  &__track-wrapper {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  &__track {
+    display: flex;
+    align-items: center;
+    gap: 200px;
+    width: max-content;
+    will-change: transform;
+
+    @media (max-width: 900px) {
+      gap: 80px;
+    }
+  }
+
+  &__item {
+    flex: none;
+    width: 138px;
+    height: 138px;
+    overflow: hidden;
+
+    @media (max-width: 600px) {
+      width: 100px;
+      height: 100px;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(100%);
+    }
+  }
+
+  &__socials {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 90px;
+
+    @media (max-width: 600px) {
+      margin-top: 56px;
+    }
+  }
+
+  &__social {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #4a4a4a;
+    color: #ffffff;
+    background: none;
+
+    &:hover {
+      border-color: #ffffff;
+    }
+  }
+}
+
+.site-legal-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  min-height: 112px;
+  padding: 2rem 5vw;
+  background: #f5f5f5;
+  border-top: 1px solid #d5d5d5;
+  color: #252525;
+  font-size: .75rem;
+
+  nav { display: flex; flex-wrap: wrap; gap: 1rem 4rem; }
+  a { color: inherit; text-decoration: none; }
+  span { color: #888; }
+
+  @media (max-width: 700px) {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 2rem 6vw;
+    nav { gap: 1rem 1.75rem; }
+  }
+}

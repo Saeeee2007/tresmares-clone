@@ -1,52 +1,9 @@
+import { Link, NavLink } from "react-router-dom";
 import "./Navbar.scss";
+import "./NavbarSolutions.scss";
+import "./NavbarRestored.scss";
 
-const Navbar = () => {
-  return (
-    <header className="navbar">
+const solutions = [["Private Equity", "/financial-solutions/private-equity", "private-equity"], ["Direct Lending", "/financial-solutions/direct-lending", "direct-lending"], ["Fund of Funds", "/financial-solutions/fund-of-funds", "fund-of-funds"], ["Fund Financing", "/financial-solutions/fund-financing", "fund-financing"]];
 
-      {/* LOGO */}
-      <a href="/" className="navbar-logo">
-        TRESMARES
-      </a>
-
-
-      {/* NAVIGATION */}
-      <nav className="navbar-links">
-
-        <a href="#about">
-          About
-        </a>
-
-        <a href="#financial-solutions">
-          Financial Solutions
-        </a>
-
-        <a href="#portfolio">
-          Portfolio
-        </a>
-
-        <a href="#team">
-          Team
-        </a>
-
-        <a href="#contact">
-          Contact
-        </a>
-
-      </nav>
-
-
-      {/* CONTACT BUTTON */}
-      <a href="#contact" className="navbar-button">
-        <span>Contact us</span>
-
-        <span className="navbar-arrow">
-          ↗
-        </span>
-      </a>
-
-    </header>
-  );
-};
-
+const Navbar = () => <header className="navbar"><Link to="/" className="navbar-logo" aria-label="Tresmares Capital home"><span className="navbar-logo__mark">⌁</span><span>TRESMARES</span><small>CAPITAL</small></Link><nav className="navbar-links" aria-label="Primary navigation"><NavLink to="/about">About</NavLink><div className="navbar-solutions"><button type="button" className="navbar-solutions__trigger">Financial Solutions <span>⌄</span></button><div className="navbar-solutions__panel"><div className="navbar-solutions__cards">{solutions.map(([label, to, icon]) => <Link className="navbar-solution" to={to} key={to}><span className={`navbar-solution__icon navbar-solution__icon--${icon}`} /><span>{label}</span></Link>)}</div></div></div><NavLink to="/portfolio">Portfolio</NavLink><NavLink to="/team">Team</NavLink><NavLink to="/investors">Investors</NavLink><NavLink to="/contact">Contact</NavLink></nav><div className="navbar-language">EN</div><Link to="/investors" className="navbar-portal">Investors Portal</Link></header>;
 export default Navbar;
